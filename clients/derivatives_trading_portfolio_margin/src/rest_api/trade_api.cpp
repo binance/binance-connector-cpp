@@ -17,6 +17,465 @@ namespace {
 constexpr bool kHasTimeUnit = false;
 } // namespace
 
+std::string_view to_string(NewCmAlgoOrderAlgoTypeEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderAlgoTypeEnum::Conditional:
+        return "CONDITIONAL";
+    case NewCmAlgoOrderAlgoTypeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderAlgoTypeEnum tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderAlgoTypeEnum> /*tag*/,
+                                      const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "CONDITIONAL") {
+        return NewCmAlgoOrderAlgoTypeEnum::Conditional;
+    }
+    return NewCmAlgoOrderAlgoTypeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderAlgoTypeEnum value) {
+    if (value == NewCmAlgoOrderAlgoTypeEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderAlgoTypeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderSideEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderSideEnum::Buy:
+        return "BUY";
+    case NewCmAlgoOrderSideEnum::Sell:
+        return "SELL";
+    case NewCmAlgoOrderSideEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderSideEnum tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderSideEnum> /*tag*/,
+                                  const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "BUY") {
+        return NewCmAlgoOrderSideEnum::Buy;
+    }
+    if (s == "SELL") {
+        return NewCmAlgoOrderSideEnum::Sell;
+    }
+    return NewCmAlgoOrderSideEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderSideEnum value) {
+    if (value == NewCmAlgoOrderSideEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderSideEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderTypeEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderTypeEnum::Stop:
+        return "STOP";
+    case NewCmAlgoOrderTypeEnum::TakeProfit:
+        return "TAKE_PROFIT";
+    case NewCmAlgoOrderTypeEnum::StopMarket:
+        return "STOP_MARKET";
+    case NewCmAlgoOrderTypeEnum::TakeProfitMarket:
+        return "TAKE_PROFIT_MARKET";
+    case NewCmAlgoOrderTypeEnum::TrailingStopMarket:
+        return "TRAILING_STOP_MARKET";
+    case NewCmAlgoOrderTypeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderTypeEnum tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderTypeEnum> /*tag*/,
+                                  const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "STOP") {
+        return NewCmAlgoOrderTypeEnum::Stop;
+    }
+    if (s == "TAKE_PROFIT") {
+        return NewCmAlgoOrderTypeEnum::TakeProfit;
+    }
+    if (s == "STOP_MARKET") {
+        return NewCmAlgoOrderTypeEnum::StopMarket;
+    }
+    if (s == "TAKE_PROFIT_MARKET") {
+        return NewCmAlgoOrderTypeEnum::TakeProfitMarket;
+    }
+    if (s == "TRAILING_STOP_MARKET") {
+        return NewCmAlgoOrderTypeEnum::TrailingStopMarket;
+    }
+    return NewCmAlgoOrderTypeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderTypeEnum value) {
+    if (value == NewCmAlgoOrderTypeEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderTypeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderPositionSideEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderPositionSideEnum::Both:
+        return "BOTH";
+    case NewCmAlgoOrderPositionSideEnum::Long:
+        return "LONG";
+    case NewCmAlgoOrderPositionSideEnum::Short:
+        return "SHORT";
+    case NewCmAlgoOrderPositionSideEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderPositionSideEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderPositionSideEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "BOTH") {
+        return NewCmAlgoOrderPositionSideEnum::Both;
+    }
+    if (s == "LONG") {
+        return NewCmAlgoOrderPositionSideEnum::Long;
+    }
+    if (s == "SHORT") {
+        return NewCmAlgoOrderPositionSideEnum::Short;
+    }
+    return NewCmAlgoOrderPositionSideEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderPositionSideEnum value) {
+    if (value == NewCmAlgoOrderPositionSideEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderPositionSideEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderTimeInForceEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderTimeInForceEnum::Ioc:
+        return "IOC";
+    case NewCmAlgoOrderTimeInForceEnum::Gtc:
+        return "GTC";
+    case NewCmAlgoOrderTimeInForceEnum::Fok:
+        return "FOK";
+    case NewCmAlgoOrderTimeInForceEnum::Gtx:
+        return "GTX";
+    case NewCmAlgoOrderTimeInForceEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderTimeInForceEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderTimeInForceEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "IOC") {
+        return NewCmAlgoOrderTimeInForceEnum::Ioc;
+    }
+    if (s == "GTC") {
+        return NewCmAlgoOrderTimeInForceEnum::Gtc;
+    }
+    if (s == "FOK") {
+        return NewCmAlgoOrderTimeInForceEnum::Fok;
+    }
+    if (s == "GTX") {
+        return NewCmAlgoOrderTimeInForceEnum::Gtx;
+    }
+    return NewCmAlgoOrderTimeInForceEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderTimeInForceEnum value) {
+    if (value == NewCmAlgoOrderTimeInForceEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderTimeInForceEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderWorkingTypeEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderWorkingTypeEnum::MarkPrice:
+        return "MARK_PRICE";
+    case NewCmAlgoOrderWorkingTypeEnum::ContractPrice:
+        return "CONTRACT_PRICE";
+    case NewCmAlgoOrderWorkingTypeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderWorkingTypeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderWorkingTypeEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "MARK_PRICE") {
+        return NewCmAlgoOrderWorkingTypeEnum::MarkPrice;
+    }
+    if (s == "CONTRACT_PRICE") {
+        return NewCmAlgoOrderWorkingTypeEnum::ContractPrice;
+    }
+    return NewCmAlgoOrderWorkingTypeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderWorkingTypeEnum value) {
+    if (value == NewCmAlgoOrderWorkingTypeEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderWorkingTypeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderPriceMatchEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderPriceMatchEnum::Opponent:
+        return "OPPONENT";
+    case NewCmAlgoOrderPriceMatchEnum::Opponent5:
+        return "OPPONENT_5";
+    case NewCmAlgoOrderPriceMatchEnum::Opponent10:
+        return "OPPONENT_10";
+    case NewCmAlgoOrderPriceMatchEnum::Opponent20:
+        return "OPPONENT_20";
+    case NewCmAlgoOrderPriceMatchEnum::Queue:
+        return "QUEUE";
+    case NewCmAlgoOrderPriceMatchEnum::Queue5:
+        return "QUEUE_5";
+    case NewCmAlgoOrderPriceMatchEnum::Queue10:
+        return "QUEUE_10";
+    case NewCmAlgoOrderPriceMatchEnum::Queue20:
+        return "QUEUE_20";
+    case NewCmAlgoOrderPriceMatchEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderPriceMatchEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderPriceMatchEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "OPPONENT") {
+        return NewCmAlgoOrderPriceMatchEnum::Opponent;
+    }
+    if (s == "OPPONENT_5") {
+        return NewCmAlgoOrderPriceMatchEnum::Opponent5;
+    }
+    if (s == "OPPONENT_10") {
+        return NewCmAlgoOrderPriceMatchEnum::Opponent10;
+    }
+    if (s == "OPPONENT_20") {
+        return NewCmAlgoOrderPriceMatchEnum::Opponent20;
+    }
+    if (s == "QUEUE") {
+        return NewCmAlgoOrderPriceMatchEnum::Queue;
+    }
+    if (s == "QUEUE_5") {
+        return NewCmAlgoOrderPriceMatchEnum::Queue5;
+    }
+    if (s == "QUEUE_10") {
+        return NewCmAlgoOrderPriceMatchEnum::Queue10;
+    }
+    if (s == "QUEUE_20") {
+        return NewCmAlgoOrderPriceMatchEnum::Queue20;
+    }
+    return NewCmAlgoOrderPriceMatchEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderPriceMatchEnum value) {
+    if (value == NewCmAlgoOrderPriceMatchEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderPriceMatchEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderClosePositionEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderClosePositionEnum::True_:
+        return "true";
+    case NewCmAlgoOrderClosePositionEnum::False_:
+        return "false";
+    case NewCmAlgoOrderClosePositionEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderClosePositionEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderClosePositionEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "true") {
+        return NewCmAlgoOrderClosePositionEnum::True_;
+    }
+    if (s == "false") {
+        return NewCmAlgoOrderClosePositionEnum::False_;
+    }
+    return NewCmAlgoOrderClosePositionEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderClosePositionEnum value) {
+    if (value == NewCmAlgoOrderClosePositionEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderClosePositionEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderPriceProtectEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderPriceProtectEnum::True_:
+        return "true";
+    case NewCmAlgoOrderPriceProtectEnum::False_:
+        return "false";
+    case NewCmAlgoOrderPriceProtectEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderPriceProtectEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderPriceProtectEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "true") {
+        return NewCmAlgoOrderPriceProtectEnum::True_;
+    }
+    if (s == "false") {
+        return NewCmAlgoOrderPriceProtectEnum::False_;
+    }
+    return NewCmAlgoOrderPriceProtectEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderPriceProtectEnum value) {
+    if (value == NewCmAlgoOrderPriceProtectEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderPriceProtectEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderReduceOnlyEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderReduceOnlyEnum::True_:
+        return "true";
+    case NewCmAlgoOrderReduceOnlyEnum::False_:
+        return "false";
+    case NewCmAlgoOrderReduceOnlyEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderReduceOnlyEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderReduceOnlyEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "true") {
+        return NewCmAlgoOrderReduceOnlyEnum::True_;
+    }
+    if (s == "false") {
+        return NewCmAlgoOrderReduceOnlyEnum::False_;
+    }
+    return NewCmAlgoOrderReduceOnlyEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderReduceOnlyEnum value) {
+    if (value == NewCmAlgoOrderReduceOnlyEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderReduceOnlyEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderNewOrderRespTypeEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderNewOrderRespTypeEnum::Ack:
+        return "ACK";
+    case NewCmAlgoOrderNewOrderRespTypeEnum::Result:
+        return "RESULT";
+    case NewCmAlgoOrderNewOrderRespTypeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderNewOrderRespTypeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderNewOrderRespTypeEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "ACK") {
+        return NewCmAlgoOrderNewOrderRespTypeEnum::Ack;
+    }
+    if (s == "RESULT") {
+        return NewCmAlgoOrderNewOrderRespTypeEnum::Result;
+    }
+    return NewCmAlgoOrderNewOrderRespTypeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderNewOrderRespTypeEnum value) {
+    if (value == NewCmAlgoOrderNewOrderRespTypeEnum::Unknown) {
+        throw std::invalid_argument("NewCmAlgoOrderNewOrderRespTypeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
+std::string_view to_string(NewCmAlgoOrderSelfTradePreventionModeEnum value) noexcept {
+    switch (value) {
+    case NewCmAlgoOrderSelfTradePreventionModeEnum::None_:
+        return "NONE";
+    case NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireTaker:
+        return "EXPIRE_TAKER";
+    case NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireMaker:
+        return "EXPIRE_MAKER";
+    case NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireBoth:
+        return "EXPIRE_BOTH";
+    case NewCmAlgoOrderSelfTradePreventionModeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+NewCmAlgoOrderSelfTradePreventionModeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderSelfTradePreventionModeEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "NONE") {
+        return NewCmAlgoOrderSelfTradePreventionModeEnum::None_;
+    }
+    if (s == "EXPIRE_TAKER") {
+        return NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireTaker;
+    }
+    if (s == "EXPIRE_MAKER") {
+        return NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireMaker;
+    }
+    if (s == "EXPIRE_BOTH") {
+        return NewCmAlgoOrderSelfTradePreventionModeEnum::ExpireBoth;
+    }
+    return NewCmAlgoOrderSelfTradePreventionModeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                NewCmAlgoOrderSelfTradePreventionModeEnum value) {
+    if (value == NewCmAlgoOrderSelfTradePreventionModeEnum::Unknown) {
+        throw std::invalid_argument(
+            "NewCmAlgoOrderSelfTradePreventionModeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
 std::string_view to_string(NewCmConditionalOrderSideEnum value) noexcept {
     switch (value) {
     case NewCmConditionalOrderSideEnum::Buy:
@@ -1987,6 +2446,24 @@ void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
 
 TradeApi::TradeApi(std::shared_ptr<common::RestClient> client) : client_(std::move(client)) {}
 
+common::RestRequest TradeApi::cancel_all_cm_algo_open_orders_request(
+    const CancelAllCmAlgoOpenOrdersParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Delete;
+    req.endpoint = "/papi/v1/cm/algo/allOpenOrders";
+    common::detail::json::set_param(req.query, "symbol", params.symbol);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<CancelAllCmAlgoOpenOrdersResponse>
+TradeApi::cancel_all_cm_algo_open_orders(const CancelAllCmAlgoOpenOrdersParams& params) const {
+    return common::send<CancelAllCmAlgoOpenOrdersResponse>(
+        *client_, cancel_all_cm_algo_open_orders_request(params));
+}
+
 common::RestRequest TradeApi::cancel_all_cm_open_conditional_orders_request(
     const CancelAllCmOpenConditionalOrdersParams& params) const {
     common::RestRequest req;
@@ -2058,6 +2535,59 @@ common::RestApiResponse<CancelAllUmOpenOrdersResponse>
 TradeApi::cancel_all_um_open_orders(const CancelAllUmOpenOrdersParams& params) const {
     return common::send<CancelAllUmOpenOrdersResponse>(*client_,
                                                        cancel_all_um_open_orders_request(params));
+}
+
+common::RestRequest
+TradeApi::cancel_cm_algo_order_request(const CancelCmAlgoOrderParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Delete;
+    req.endpoint = "/papi/v1/cm/algo/order";
+    common::detail::json::set_param(req.query, "algoId", params.algo_id);
+    common::detail::json::set_param(req.query, "clientAlgoId", params.client_algo_id);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<CancelCmAlgoOrderResponse>
+TradeApi::cancel_cm_algo_order(const CancelCmAlgoOrderParams& params) const {
+    return common::send<CancelCmAlgoOrderResponse>(*client_, cancel_cm_algo_order_request(params));
+}
+
+common::RestRequest TradeApi::new_cm_algo_order_request(const NewCmAlgoOrderParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Post;
+    req.endpoint = "/papi/v1/cm/algo/order";
+    common::detail::json::set_param(req.query, "algoType", params.algo_type);
+    common::detail::json::set_param(req.query, "symbol", params.symbol);
+    common::detail::json::set_param(req.query, "side", params.side);
+    common::detail::json::set_param(req.query, "type", params.type);
+    common::detail::json::set_param(req.query, "positionSide", params.position_side);
+    common::detail::json::set_param(req.query, "timeInForce", params.time_in_force);
+    common::detail::json::set_param(req.query, "quantity", params.quantity);
+    common::detail::json::set_param(req.query, "price", params.price);
+    common::detail::json::set_param(req.query, "triggerPrice", params.trigger_price);
+    common::detail::json::set_param(req.query, "workingType", params.working_type);
+    common::detail::json::set_param(req.query, "priceMatch", params.price_match);
+    common::detail::json::set_param(req.query, "closePosition", params.close_position);
+    common::detail::json::set_param(req.query, "priceProtect", params.price_protect);
+    common::detail::json::set_param(req.query, "reduceOnly", params.reduce_only);
+    common::detail::json::set_param(req.query, "activatePrice", params.activate_price);
+    common::detail::json::set_param(req.query, "callbackRate", params.callback_rate);
+    common::detail::json::set_param(req.query, "clientAlgoId", params.client_algo_id);
+    common::detail::json::set_param(req.query, "newOrderRespType", params.new_order_resp_type);
+    common::detail::json::set_param(req.query, "selfTradePreventionMode",
+                                    params.self_trade_prevention_mode);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<NewCmAlgoOrderResponse>
+TradeApi::new_cm_algo_order(const NewCmAlgoOrderParams& params) const {
+    return common::send<NewCmAlgoOrderResponse>(*client_, new_cm_algo_order_request(params));
 }
 
 common::RestRequest
@@ -2722,6 +3252,27 @@ TradeApi::query_all_cm_orders(const QueryAllCmOrdersParams& params) const {
         *client_, query_all_cm_orders_request(params));
 }
 
+common::RestRequest TradeApi::query_all_current_cm_open_algo_orders_request(
+    const QueryAllCurrentCmOpenAlgoOrdersParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Get;
+    req.endpoint = "/papi/v1/cm/algo/openAlgoOrders";
+    common::detail::json::set_param(req.query, "algoType", params.algo_type);
+    common::detail::json::set_param(req.query, "symbol", params.symbol);
+    common::detail::json::set_param(req.query, "algoId", params.algo_id);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>
+TradeApi::query_all_current_cm_open_algo_orders(
+    const QueryAllCurrentCmOpenAlgoOrdersParams& params) const {
+    return common::send<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>(
+        *client_, query_all_current_cm_open_algo_orders_request(params));
+}
+
 common::RestRequest TradeApi::query_all_current_cm_open_conditional_orders_request(
     const QueryAllCurrentCmOpenConditionalOrdersParams& params) const {
     common::RestRequest req;
@@ -2843,6 +3394,28 @@ TradeApi::query_all_um_orders(const QueryAllUmOrdersParams& params) const {
         *client_, query_all_um_orders_request(params));
 }
 
+common::RestRequest
+TradeApi::query_cm_algo_order_history_request(const QueryCmAlgoOrderHistoryParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Get;
+    req.endpoint = "/papi/v1/cm/algo/allAlgoOrders";
+    common::detail::json::set_param(req.query, "symbol", params.symbol);
+    common::detail::json::set_param(req.query, "algoId", params.algo_id);
+    common::detail::json::set_param(req.query, "startTime", params.start_time);
+    common::detail::json::set_param(req.query, "endTime", params.end_time);
+    common::detail::json::set_param(req.query, "limit", params.limit);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<std::vector<QueryCmAlgoOrderHistoryResponseInner>>
+TradeApi::query_cm_algo_order_history(const QueryCmAlgoOrderHistoryParams& params) const {
+    return common::send<std::vector<QueryCmAlgoOrderHistoryResponseInner>>(
+        *client_, query_cm_algo_order_history_request(params));
+}
+
 common::RestRequest TradeApi::query_cm_conditional_order_history_request(
     const QueryCmConditionalOrderHistoryParams& params) const {
     common::RestRequest req;
@@ -2886,6 +3459,25 @@ common::RestApiResponse<std::vector<QueryCmModifyOrderHistoryResponseInner>>
 TradeApi::query_cm_modify_order_history(const QueryCmModifyOrderHistoryParams& params) const {
     return common::send<std::vector<QueryCmModifyOrderHistoryResponseInner>>(
         *client_, query_cm_modify_order_history_request(params));
+}
+
+common::RestRequest TradeApi::query_current_cm_open_algo_order_request(
+    const QueryCurrentCmOpenAlgoOrderParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Get;
+    req.endpoint = "/papi/v1/cm/algo/algoOrder";
+    common::detail::json::set_param(req.query, "algoId", params.algo_id);
+    common::detail::json::set_param(req.query, "clientAlgoId", params.client_algo_id);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<QueryCurrentCmOpenAlgoOrderResponse>
+TradeApi::query_current_cm_open_algo_order(const QueryCurrentCmOpenAlgoOrderParams& params) const {
+    return common::send<QueryCurrentCmOpenAlgoOrderResponse>(
+        *client_, query_current_cm_open_algo_order_request(params));
 }
 
 common::RestRequest TradeApi::query_current_cm_open_conditional_order_request(

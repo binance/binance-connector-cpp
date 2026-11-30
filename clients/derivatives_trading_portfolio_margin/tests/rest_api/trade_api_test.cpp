@@ -45,6 +45,55 @@ constexpr const char* kBadRequest = R"({"code":-1102,"msg":"Mandatory parameter 
 
 } // namespace
 
+TEST(RestApiTradeApi, CancelAllCmAlgoOpenOrders) {
+    const std::string example =
+        R"json({"code":200,"msg":"The operation of cancel all open order is done."})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelAllCmAlgoOpenOrdersParams params{.symbol = "BTCUSD_PERP"};
+    const auto res = api.cancel_all_cm_algo_open_orders(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "DELETE");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/allOpenOrders");
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, CancelAllCmAlgoOpenOrdersWithOptionalParams) {
+    const std::string example =
+        R"json({"code":200,"msg":"The operation of cancel all open order is done."})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelAllCmAlgoOpenOrdersParams params{
+        .symbol = "BTCUSD_PERP",
+        .recv_window = 5000,
+    };
+    const auto res = api.cancel_all_cm_algo_open_orders(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "DELETE");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, CancelAllCmAlgoOpenOrdersBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const CancelAllCmAlgoOpenOrdersParams params{.symbol = "BTCUSD_PERP"};
+    EXPECT_THROW((void)api.cancel_all_cm_algo_open_orders(params), common::BadRequestError);
+}
+
 TEST(RestApiTradeApi, CancelAllCmOpenConditionalOrders) {
     const std::string example =
         R"json({"code":"200","msg":"The operation of cancel all conditional open order is done."})json";
@@ -239,6 +288,148 @@ TEST(RestApiTradeApi, CancelAllUmOpenOrdersBadRequest) {
     const auto api = api_for(server);
     const CancelAllUmOpenOrdersParams params{.symbol = "BTCUSDT"};
     EXPECT_THROW((void)api.cancel_all_um_open_orders(params), common::BadRequestError);
+}
+
+TEST(RestApiTradeApi, CancelCmAlgoOrder) {
+    const std::string example = R"json({"complete":true})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelCmAlgoOrderParams params{};
+    const auto res = api.cancel_cm_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "DELETE");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/order");
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, CancelCmAlgoOrderWithOptionalParams) {
+    const std::string example = R"json({"complete":true})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelCmAlgoOrderParams params{
+        .algo_id = 2146760,
+        .client_algo_id = "6B2I9XVcJpCjqPAJ4YoFX7",
+        .recv_window = 5000,
+    };
+    const auto res = api.cancel_cm_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "DELETE");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("clientAlgoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, CancelCmAlgoOrderBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const CancelCmAlgoOrderParams params{};
+    EXPECT_THROW((void)api.cancel_cm_algo_order(params), common::BadRequestError);
+}
+
+TEST(RestApiTradeApi, NewCmAlgoOrder) {
+    const std::string example =
+        R"json({"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"NEW","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"activatePrice":"","callbackRate":"","createTime":1750485492076,"updateTime":1750485492076,"triggerTime":0,"goodTillDate":0})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const NewCmAlgoOrderParams params{.algo_type = NewCmAlgoOrderAlgoTypeEnum::Conditional,
+                                      .symbol = "BTCUSD_PERP",
+                                      .side = NewCmAlgoOrderSideEnum::Buy,
+                                      .type = NewCmAlgoOrderTypeEnum::Stop};
+    const auto res = api.new_cm_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "POST");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/order");
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoType="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("side="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("type="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, NewCmAlgoOrderWithOptionalParams) {
+    const std::string example =
+        R"json({"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"NEW","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"activatePrice":"","callbackRate":"","createTime":1750485492076,"updateTime":1750485492076,"triggerTime":0,"goodTillDate":0})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const NewCmAlgoOrderParams params{
+        .algo_type = NewCmAlgoOrderAlgoTypeEnum::Conditional,
+        .symbol = "BTCUSD_PERP",
+        .side = NewCmAlgoOrderSideEnum::Buy,
+        .type = NewCmAlgoOrderTypeEnum::Stop,
+        .position_side = NewCmAlgoOrderPositionSideEnum::Both,
+        .time_in_force = NewCmAlgoOrderTimeInForceEnum::Ioc,
+        .quantity = common::Decimal("1"),
+        .price = common::Decimal("750.000"),
+        .trigger_price = common::Decimal("750.000"),
+        .working_type = NewCmAlgoOrderWorkingTypeEnum::MarkPrice,
+        .price_match = NewCmAlgoOrderPriceMatchEnum::Opponent,
+        .close_position = NewCmAlgoOrderClosePositionEnum::True_,
+        .price_protect = NewCmAlgoOrderPriceProtectEnum::True_,
+        .reduce_only = NewCmAlgoOrderReduceOnlyEnum::True_,
+        .activate_price = common::Decimal("700"),
+        .callback_rate = common::Decimal("1"),
+        .client_algo_id = "6B2I9XVcJpCjqPAJ4YoFX7",
+        .new_order_resp_type = NewCmAlgoOrderNewOrderRespTypeEnum::Ack,
+        .self_trade_prevention_mode = NewCmAlgoOrderSelfTradePreventionModeEnum::None_,
+        .recv_window = 5000,
+    };
+    const auto res = api.new_cm_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "POST");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoType="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("side="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("type="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("positionSide="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("timeInForce="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("quantity="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("price="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("triggerPrice="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("workingType="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("priceMatch="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("closePosition="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("priceProtect="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("reduceOnly="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("activatePrice="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("callbackRate="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("clientAlgoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("newOrderRespType="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("selfTradePreventionMode="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, NewCmAlgoOrderBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const NewCmAlgoOrderParams params{.algo_type = NewCmAlgoOrderAlgoTypeEnum::Conditional,
+                                      .symbol = "BTCUSD_PERP",
+                                      .side = NewCmAlgoOrderSideEnum::Buy,
+                                      .type = NewCmAlgoOrderTypeEnum::Stop};
+    EXPECT_THROW((void)api.new_cm_algo_order(params), common::BadRequestError);
 }
 
 TEST(RestApiTradeApi, CancelCmConditionalOrder) {
@@ -2027,6 +2218,58 @@ TEST(RestApiTradeApi, QueryAllCmOrdersBadRequest) {
     EXPECT_THROW((void)api.query_all_cm_orders(params), common::BadRequestError);
 }
 
+TEST(RestApiTradeApi, QueryAllCurrentCmOpenAlgoOrders) {
+    const std::string example =
+        R"json([{"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"NEW","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750485492076,"triggerTime":0,"goodTillDate":0}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryAllCurrentCmOpenAlgoOrdersParams params{};
+    const auto res = api.query_all_current_cm_open_algo_orders(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/openAlgoOrders");
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryAllCurrentCmOpenAlgoOrdersWithOptionalParams) {
+    const std::string example =
+        R"json([{"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"NEW","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750485492076,"triggerTime":0,"goodTillDate":0}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryAllCurrentCmOpenAlgoOrdersParams params{
+        .algo_type = "CONDITIONAL",
+        .symbol = "BTCUSD_PERP",
+        .algo_id = 2146760,
+        .recv_window = 5000,
+    };
+    const auto res = api.query_all_current_cm_open_algo_orders(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoType="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryAllCurrentCmOpenAlgoOrdersBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const QueryAllCurrentCmOpenAlgoOrdersParams params{};
+    EXPECT_THROW((void)api.query_all_current_cm_open_algo_orders(params), common::BadRequestError);
+}
+
 TEST(RestApiTradeApi, QueryAllCurrentCmOpenConditionalOrders) {
     const std::string example =
         R"json([{"newClientStrategyId":"abc","strategyId":123445,"strategyStatus":"NEW","strategyType":"TRAILING_STOP_MARKET","origQty":"0.40","price":"0","reduceOnly":false,"side":"BUY","positionSide":"SHORT","stopPrice":"9300","symbol":"BTCUSD","bookTime":1566818724710,"updateTime":1566818724722,"timeInForce":"GTC","activatePrice":"9020","priceRate":"0.3"}])json";
@@ -2340,6 +2583,63 @@ TEST(RestApiTradeApi, QueryAllUmOrdersBadRequest) {
     EXPECT_THROW((void)api.query_all_um_orders(params), common::BadRequestError);
 }
 
+TEST(RestApiTradeApi, QueryCmAlgoOrderHistory) {
+    const std::string example =
+        R"json([{"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"CANCELED","actualOrderId":"","actualPrice":"0.00000","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750514545091,"triggerTime":0,"goodTillDate":0}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCmAlgoOrderHistoryParams params{.symbol = "BTCUSD_PERP"};
+    const auto res = api.query_cm_algo_order_history(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/allAlgoOrders");
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryCmAlgoOrderHistoryWithOptionalParams) {
+    const std::string example =
+        R"json([{"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"CANCELED","actualOrderId":"","actualPrice":"0.00000","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750514545091,"triggerTime":0,"goodTillDate":0}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCmAlgoOrderHistoryParams params{
+        .symbol = "BTCUSD_PERP",
+        .algo_id = 2146760,
+        .start_time = 1770130294138,
+        .end_time = 1770736694138,
+        .limit = 500,
+        .recv_window = 5000,
+    };
+    const auto res = api.query_cm_algo_order_history(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("startTime="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("endTime="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("limit="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryCmAlgoOrderHistoryBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const QueryCmAlgoOrderHistoryParams params{.symbol = "BTCUSD_PERP"};
+    EXPECT_THROW((void)api.query_cm_algo_order_history(params), common::BadRequestError);
+}
+
 TEST(RestApiTradeApi, QueryCmConditionalOrderHistory) {
     const std::string example =
         R"json({"newClientStrategyId":"abc","strategyId":123445,"strategyStatus":"TRIGGERED","strategyType":"TRAILING_STOP_MARKET","origQty":"0.40","price":"0","reduceOnly":false,"side":"BUY","positionSide":"SHORT","stopPrice":"9300","symbol":"BTCUSD","orderId":12123343534,"status":"NEW","bookTime":1566818724710,"updateTime":1566818724722,"triggerTime":1566818724750,"timeInForce":"GTC","type":"MARKET","activatePrice":"9020","priceRate":"0.3","workingType":"CONTRACT_PRICE","priceProtect":false,"priceMatch":"NONE"})json";
@@ -2450,6 +2750,56 @@ TEST(RestApiTradeApi, QueryCmModifyOrderHistoryBadRequest) {
     const auto api = api_for(server);
     const QueryCmModifyOrderHistoryParams params{.symbol = "BTCUSDT"};
     EXPECT_THROW((void)api.query_cm_modify_order_history(params), common::BadRequestError);
+}
+
+TEST(RestApiTradeApi, QueryCurrentCmOpenAlgoOrder) {
+    const std::string example =
+        R"json({"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"CANCELED","actualOrderId":"","actualPrice":"0.00000","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750514545091,"triggerTime":0,"goodTillDate":0})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCurrentCmOpenAlgoOrderParams params{};
+    const auto res = api.query_current_cm_open_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path(), "/papi/v1/cm/algo/algoOrder");
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryCurrentCmOpenAlgoOrderWithOptionalParams) {
+    const std::string example =
+        R"json({"algoId":2146760,"clientAlgoId":"6B2I9XVcJpCjqPAJ4YoFX7","algoType":"CONDITIONAL","orderType":"TAKE_PROFIT","symbol":"BTCUSD_PERP","side":"SELL","positionSide":"BOTH","timeInForce":"GTC","quantity":"1","algoStatus":"CANCELED","actualOrderId":"","actualPrice":"0.00000","triggerPrice":"750.000","price":"750.000","selfTradePreventionMode":"EXPIRE_MAKER","workingType":"CONTRACT_PRICE","priceMatch":"NONE","closePosition":false,"priceProtect":false,"reduceOnly":false,"createTime":1750485492076,"updateTime":1750514545091,"triggerTime":0,"goodTillDate":0})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCurrentCmOpenAlgoOrderParams params{
+        .algo_id = 2146760,
+        .client_algo_id = "6B2I9XVcJpCjqPAJ4YoFX7",
+        .recv_window = 5000,
+    };
+    const auto res = api.query_current_cm_open_algo_order(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("algoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("clientAlgoId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiTradeApi, QueryCurrentCmOpenAlgoOrderBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const QueryCurrentCmOpenAlgoOrderParams params{};
+    EXPECT_THROW((void)api.query_current_cm_open_algo_order(params), common::BadRequestError);
 }
 
 TEST(RestApiTradeApi, QueryCurrentCmOpenConditionalOrder) {

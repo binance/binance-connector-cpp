@@ -1399,6 +1399,30 @@ public:
 
     // TradeApi
 
+    /// Cancel All CM Algo Open Orders (TRADE)
+    ///
+    /// DELETE /papi/v1/cm/algo/allOpenOrders.
+    ///
+    /// Cancel All CM Algo Open Orders
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-algo-open-orders
+    [[nodiscard]] common::RestApiResponse<CancelAllCmAlgoOpenOrdersResponse>
+    cancel_all_cm_algo_open_orders(const CancelAllCmAlgoOpenOrdersParams& params) const {
+        return trade_api_.cancel_all_cm_algo_open_orders(params);
+    }
+    /// Asynchronous `cancel_all_cm_algo_open_orders()`.
+    template <class CompletionToken>
+    auto async_cancel_all_cm_algo_open_orders(const CancelAllCmAlgoOpenOrdersParams& params,
+                                              CompletionToken&& token) const {
+        return trade_api_.async_cancel_all_cm_algo_open_orders(
+            params, std::forward<CompletionToken>(token));
+    }
+
     /// Cancel All CM Open Conditional Orders (TRADE)
     ///
     /// DELETE /papi/v1/cm/conditional/allOpenOrders.
@@ -1494,6 +1518,73 @@ public:
                                          CompletionToken&& token) const {
         return trade_api_.async_cancel_all_um_open_orders(params,
                                                           std::forward<CompletionToken>(token));
+    }
+
+    /// Cancel CM Algo Order (TRADE)
+    ///
+    /// DELETE /papi/v1/cm/algo/order.
+    ///
+    /// Cancel an active CM algo order
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// Notes:
+    /// - Either `algoId` or `clientAlgoId` must be sent.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-algo-order
+    [[nodiscard]] common::RestApiResponse<CancelCmAlgoOrderResponse>
+    cancel_cm_algo_order(const CancelCmAlgoOrderParams& params = {}) const {
+        return trade_api_.cancel_cm_algo_order(params);
+    }
+    /// Asynchronous `cancel_cm_algo_order()`.
+    template <class CompletionToken>
+    auto async_cancel_cm_algo_order(const CancelCmAlgoOrderParams& params,
+                                    CompletionToken&& token) const {
+        return trade_api_.async_cancel_cm_algo_order(params, std::forward<CompletionToken>(token));
+    }
+
+    /// New CM Algo Order (TRADE)
+    ///
+    /// POST /papi/v1/cm/algo/order.
+    ///
+    /// Place new CM conditional order
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// Notes:
+    /// - Algo order with type `STOP`, parameter `timeInForce` can be sent (default `GTC`).
+    /// - Algo order with type `TAKE_PROFIT`, parameter `timeInForce` can be sent (default `GTC`).
+    /// - Condition orders will be triggered when price reaches the `triggerPrice`.
+    /// - `STOP`, `STOP_MARKET`: BUY: latest price >= `triggerPrice`; SELL: latest price <=
+    /// `triggerPrice`.
+    /// - `TAKE_PROFIT`, `TAKE_PROFIT_MARKET`: BUY: latest price <= `triggerPrice`; SELL: latest
+    /// price >= `triggerPrice`.
+    /// - `TRAILING_STOP_MARKET`: BUY: lowest price after order placed <= `activatePrice`, and
+    /// latest price >= lowest price * (1 + `callbackRate`); SELL: highest price after order placed
+    /// >= `activatePrice`, and latest price <= highest price * (1 - `callbackRate`).
+    /// - `STOP_MARKET`, `TAKE_PROFIT_MARKET` with `closePosition`=`true`: follow the same rules for
+    /// conditional orders; if triggered, close all current long position (if `SELL`) or current
+    /// short position (if `BUY`); cannot be used with `quantity` parameter; cannot be used with
+    /// `reduceOnly` parameter; in Hedge Mode, cannot be used with `BUY` orders in `LONG` position
+    /// side, and cannot be used with `SELL` orders in `SHORT` position side.
+    /// - `selfTradePreventionMode` is only effective when `timeInForce` set to `IOC` or `GTC`.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-algo-order
+    [[nodiscard]] common::RestApiResponse<NewCmAlgoOrderResponse>
+    new_cm_algo_order(const NewCmAlgoOrderParams& params) const {
+        return trade_api_.new_cm_algo_order(params);
+    }
+    /// Asynchronous `new_cm_algo_order()`.
+    template <class CompletionToken>
+    auto async_new_cm_algo_order(const NewCmAlgoOrderParams& params,
+                                 CompletionToken&& token) const {
+        return trade_api_.async_new_cm_algo_order(params, std::forward<CompletionToken>(token));
     }
 
     /// Cancel CM Conditional Order (TRADE)
@@ -2384,6 +2475,36 @@ public:
         return trade_api_.async_query_all_cm_orders(params, std::forward<CompletionToken>(token));
     }
 
+    /// Query All Current CM Open Algo Orders (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/openAlgoOrders.
+    ///
+    /// Get all CM open algo orders on a symbol. If the symbol is not sent, orders for all symbols
+    /// will be returned.
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - Weight: 1 for a single symbol; 40 when the symbol parameter is omitted.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-algo-orders
+    [[nodiscard]] common::RestApiResponse<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>
+    query_all_current_cm_open_algo_orders(
+        const QueryAllCurrentCmOpenAlgoOrdersParams& params = {}) const {
+        return trade_api_.query_all_current_cm_open_algo_orders(params);
+    }
+    /// Asynchronous `query_all_current_cm_open_algo_orders()`.
+    template <class CompletionToken>
+    auto
+    async_query_all_current_cm_open_algo_orders(const QueryAllCurrentCmOpenAlgoOrdersParams& params,
+                                                CompletionToken&& token) const {
+        return trade_api_.async_query_all_current_cm_open_algo_orders(
+            params, std::forward<CompletionToken>(token));
+    }
+
     /// Query All Current CM Open Conditional Orders (USER_DATA)
     ///
     /// GET /papi/v1/cm/conditional/openOrders.
@@ -2557,6 +2678,35 @@ public:
         return trade_api_.async_query_all_um_orders(params, std::forward<CompletionToken>(token));
     }
 
+    /// Query CM Algo Order History (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/allAlgoOrders.
+    ///
+    /// Get all algo orders: ACTIVE, CANCELED, TRIGGERED or FINISHED.
+    ///
+    /// Weight(IP): 5
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - If `algoId` is set, it will get orders >= that `algoId`. Otherwise most recent orders are
+    /// returned.
+    /// - The query time period must be less than 7 days (default as the recent 7 days).
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-algo-order-history
+    [[nodiscard]] common::RestApiResponse<std::vector<QueryCmAlgoOrderHistoryResponseInner>>
+    query_cm_algo_order_history(const QueryCmAlgoOrderHistoryParams& params) const {
+        return trade_api_.query_cm_algo_order_history(params);
+    }
+    /// Asynchronous `query_cm_algo_order_history()`.
+    template <class CompletionToken>
+    auto async_query_cm_algo_order_history(const QueryCmAlgoOrderHistoryParams& params,
+                                           CompletionToken&& token) const {
+        return trade_api_.async_query_cm_algo_order_history(params,
+                                                            std::forward<CompletionToken>(token));
+    }
+
     /// Query CM Conditional Order History (USER_DATA)
     ///
     /// GET /papi/v1/cm/conditional/orderHistory.
@@ -2616,6 +2766,35 @@ public:
                                              CompletionToken&& token) const {
         return trade_api_.async_query_cm_modify_order_history(params,
                                                               std::forward<CompletionToken>(token));
+    }
+
+    /// Query Current CM Open Algo Order (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/algoOrder.
+    ///
+    /// Check a CM algo order's status. Orders will not be found if: status is CANCELED/EXPIRED with
+    /// no fills and created 3+ days ago; or created 90+ days ago.
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - Either `algoId` or `clientAlgoId` must be sent. `algoId` is self-increment for each
+    /// specific `symbol`.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-algo-order
+    [[nodiscard]] common::RestApiResponse<QueryCurrentCmOpenAlgoOrderResponse>
+    query_current_cm_open_algo_order(const QueryCurrentCmOpenAlgoOrderParams& params = {}) const {
+        return trade_api_.query_current_cm_open_algo_order(params);
+    }
+    /// Asynchronous `query_current_cm_open_algo_order()`.
+    template <class CompletionToken>
+    auto async_query_current_cm_open_algo_order(const QueryCurrentCmOpenAlgoOrderParams& params,
+                                                CompletionToken&& token) const {
+        return trade_api_.async_query_current_cm_open_algo_order(
+            params, std::forward<CompletionToken>(token));
     }
 
     /// Query Current CM Open Conditional Order (USER_DATA)

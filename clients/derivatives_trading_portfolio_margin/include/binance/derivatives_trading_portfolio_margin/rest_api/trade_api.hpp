@@ -23,10 +23,12 @@
 #include <binance/common/required.hpp>
 #include <binance/common/rest.hpp>
 #include <binance/derivatives_trading_portfolio_margin/export.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_algo_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_open_conditional_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_um_algo_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_um_open_orders_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_margin_account_all_open_orders_on_a_symbol_response_inner.hpp>
@@ -45,6 +47,7 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/margin_account_trade_list_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/modify_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/modify_um_order_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_margin_order_response.hpp>
@@ -52,13 +55,16 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_um_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_cm_conditional_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_cm_orders_response_inner.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_cm_open_algo_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_cm_open_conditional_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_um_open_algo_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_um_open_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_margin_account_orders_response_inner.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_algo_order_history_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_conditional_order_history_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_modify_order_history_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_order_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_cm_open_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_cm_open_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_margin_open_order_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_um_open_algo_order_response.hpp>
@@ -78,6 +84,204 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/um_position_adl_quantile_estimation_response_inner.hpp>
 
 namespace binance::derivatives_trading_portfolio_margin::rest_api {
+
+enum class NewCmAlgoOrderAlgoTypeEnum {
+    Conditional,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderAlgoTypeEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderAlgoTypeEnum tag_invoke(
+    boost::json::value_to_tag<NewCmAlgoOrderAlgoTypeEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderAlgoTypeEnum value);
+
+enum class NewCmAlgoOrderSideEnum {
+    Buy,
+    Sell,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderSideEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderSideEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderSideEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderSideEnum value);
+
+enum class NewCmAlgoOrderTypeEnum {
+    Stop,
+    TakeProfit,
+    StopMarket,
+    TakeProfitMarket,
+    TrailingStopMarket,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderTypeEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderTypeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderTypeEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderTypeEnum value);
+
+enum class NewCmAlgoOrderPositionSideEnum {
+    Both,
+    Long,
+    Short,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderPositionSideEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderPositionSideEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderPositionSideEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderPositionSideEnum value);
+
+enum class NewCmAlgoOrderTimeInForceEnum {
+    Ioc,
+    Gtc,
+    Fok,
+    Gtx,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderTimeInForceEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderTimeInForceEnum tag_invoke(
+    boost::json::value_to_tag<NewCmAlgoOrderTimeInForceEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderTimeInForceEnum value);
+
+enum class NewCmAlgoOrderWorkingTypeEnum {
+    MarkPrice,
+    ContractPrice,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderWorkingTypeEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderWorkingTypeEnum tag_invoke(
+    boost::json::value_to_tag<NewCmAlgoOrderWorkingTypeEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderWorkingTypeEnum value);
+
+enum class NewCmAlgoOrderPriceMatchEnum {
+    Opponent,
+    Opponent5,
+    Opponent10,
+    Opponent20,
+    Queue,
+    Queue5,
+    Queue10,
+    Queue20,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderPriceMatchEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderPriceMatchEnum tag_invoke(
+    boost::json::value_to_tag<NewCmAlgoOrderPriceMatchEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderPriceMatchEnum value);
+
+enum class NewCmAlgoOrderClosePositionEnum {
+    True_,
+    False_,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderClosePositionEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderClosePositionEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderClosePositionEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderClosePositionEnum value);
+
+enum class NewCmAlgoOrderPriceProtectEnum {
+    True_,
+    False_,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderPriceProtectEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderPriceProtectEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderPriceProtectEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderPriceProtectEnum value);
+
+enum class NewCmAlgoOrderReduceOnlyEnum {
+    True_,
+    False_,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderReduceOnlyEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderReduceOnlyEnum tag_invoke(
+    boost::json::value_to_tag<NewCmAlgoOrderReduceOnlyEnum> /*tag*/, const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderReduceOnlyEnum value);
+
+enum class NewCmAlgoOrderNewOrderRespTypeEnum {
+    Ack,
+    Result,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderNewOrderRespTypeEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderNewOrderRespTypeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderNewOrderRespTypeEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderNewOrderRespTypeEnum value);
+
+enum class NewCmAlgoOrderSelfTradePreventionModeEnum {
+    None_,
+    ExpireTaker,
+    ExpireMaker,
+    ExpireBoth,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT std::string_view
+to_string(NewCmAlgoOrderSelfTradePreventionModeEnum value) noexcept;
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT NewCmAlgoOrderSelfTradePreventionModeEnum
+tag_invoke(boost::json::value_to_tag<NewCmAlgoOrderSelfTradePreventionModeEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
+tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+           NewCmAlgoOrderSelfTradePreventionModeEnum value);
 
 enum class NewCmConditionalOrderSideEnum {
     Buy,
@@ -912,6 +1116,12 @@ BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT void
 tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
            QueryUsersUmForceOrdersAutoCloseTypeEnum value);
 
+struct CancelAllCmAlgoOpenOrdersParams {
+    /// Symbol
+    common::Required<std::string> symbol;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
 struct CancelAllCmOpenConditionalOrdersParams {
     /// Symbol
     common::Required<std::string> symbol;
@@ -933,6 +1143,53 @@ struct CancelAllUmAlgoOpenOrdersParams {
 struct CancelAllUmOpenOrdersParams {
     /// Symbol
     common::Required<std::string> symbol;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
+struct CancelCmAlgoOrderParams {
+    /// Algo order ID
+    std::optional<std::int64_t> algo_id = std::nullopt;
+    /// Client algo order ID
+    std::optional<std::string> client_algo_id = std::nullopt;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
+struct NewCmAlgoOrderParams {
+    /// Only support `CONDITIONAL`
+    common::Required<NewCmAlgoOrderAlgoTypeEnum> algo_type;
+    common::Required<std::string> symbol;
+    common::Required<NewCmAlgoOrderSideEnum> side;
+    /// Conditional order type
+    common::Required<NewCmAlgoOrderTypeEnum> type;
+    /// Default `BOTH` for One-way Mode; `LONG` or `SHORT` for Hedge Mode
+    std::optional<NewCmAlgoOrderPositionSideEnum> position_side = std::nullopt;
+    std::optional<NewCmAlgoOrderTimeInForceEnum> time_in_force = std::nullopt;
+    /// Order quantity measured by contract number. Cannot be sent with
+    /// `closePosition`=`true`(Close-All)
+    std::optional<common::Decimal> quantity = std::nullopt;
+    /// Order price
+    std::optional<common::Decimal> price = std::nullopt;
+    /// Trigger price
+    std::optional<common::Decimal> trigger_price = std::nullopt;
+    /// Trigger price type. Default `CONTRACT_PRICE`
+    std::optional<NewCmAlgoOrderWorkingTypeEnum> working_type = std::nullopt;
+    /// Can't be passed together with `price`
+    std::optional<NewCmAlgoOrderPriceMatchEnum> price_match = std::nullopt;
+    /// Close-All, used with `STOP_MARKET` or `TAKE_PROFIT_MARKET`.
+    std::optional<NewCmAlgoOrderClosePositionEnum> close_position = std::nullopt;
+    /// Price protection. Default `false`
+    std::optional<NewCmAlgoOrderPriceProtectEnum> price_protect = std::nullopt;
+    /// Cannot be sent in Hedge Mode; cannot be sent with `closePosition`=`true`
+    std::optional<NewCmAlgoOrderReduceOnlyEnum> reduce_only = std::nullopt;
+    /// Used with `TRAILING_STOP_MARKET`, default as latest price
+    std::optional<common::Decimal> activate_price = std::nullopt;
+    /// Used with `TRAILING_STOP_MARKET`, min 0.1, max 20 (1 = 1%)
+    std::optional<common::Decimal> callback_rate = std::nullopt;
+    /// Unique id among open orders. Auto-generated if not sent
+    std::optional<std::string> client_algo_id = std::nullopt;
+    std::optional<NewCmAlgoOrderNewOrderRespTypeEnum> new_order_resp_type = std::nullopt;
+    std::optional<NewCmAlgoOrderSelfTradePreventionModeEnum> self_trade_prevention_mode =
+        std::nullopt;
     std::optional<std::int64_t> recv_window = std::nullopt;
 };
 
@@ -1363,6 +1620,13 @@ struct QueryAllCmOrdersParams {
     std::optional<std::int64_t> recv_window = std::nullopt;
 };
 
+struct QueryAllCurrentCmOpenAlgoOrdersParams {
+    std::optional<std::string> algo_type = std::nullopt;
+    std::optional<std::string> symbol = std::nullopt;
+    std::optional<std::int64_t> algo_id = std::nullopt;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
 struct QueryAllCurrentCmOpenConditionalOrdersParams {
     std::optional<std::string> symbol = std::nullopt;
     std::optional<std::int64_t> recv_window = std::nullopt;
@@ -1413,6 +1677,17 @@ struct QueryAllUmOrdersParams {
     std::optional<std::int64_t> recv_window = std::nullopt;
 };
 
+struct QueryCmAlgoOrderHistoryParams {
+    common::Required<std::string> symbol;
+    /// Only return orders >= this algoId
+    std::optional<std::int64_t> algo_id = std::nullopt;
+    std::optional<std::int64_t> start_time = std::nullopt;
+    std::optional<std::int64_t> end_time = std::nullopt;
+    /// Default 500; max 1000
+    std::optional<std::int64_t> limit = std::nullopt;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
 struct QueryCmConditionalOrderHistoryParams {
     /// Symbol
     common::Required<std::string> symbol;
@@ -1434,6 +1709,14 @@ struct QueryCmModifyOrderHistoryParams {
     std::optional<std::int64_t> end_time = std::nullopt;
     /// Number of results returned.
     std::optional<std::int64_t> limit = std::nullopt;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
+struct QueryCurrentCmOpenAlgoOrderParams {
+    /// Algo order ID
+    std::optional<std::int64_t> algo_id = std::nullopt;
+    /// Client algo order ID
+    std::optional<std::string> client_algo_id = std::nullopt;
     std::optional<std::int64_t> recv_window = std::nullopt;
 };
 
@@ -1587,6 +1870,31 @@ class BINANCE_DERIVATIVES_TRADING_PORTFOLIO_MARGIN_EXPORT TradeApi {
 public:
     explicit TradeApi(std::shared_ptr<common::RestClient> client);
 
+    /// Cancel All CM Algo Open Orders (TRADE)
+    ///
+    /// DELETE /papi/v1/cm/algo/allOpenOrders.
+    ///
+    /// Cancel All CM Algo Open Orders
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-all-cm-algo-open-orders
+    [[nodiscard]] common::RestApiResponse<CancelAllCmAlgoOpenOrdersResponse>
+    cancel_all_cm_algo_open_orders(const CancelAllCmAlgoOpenOrdersParams& params) const;
+
+    /// Asynchronous `cancel_all_cm_algo_open_orders()`. Completes with
+    /// `void(std::exception_ptr, common::RestApiResponse<CancelAllCmAlgoOpenOrdersResponse>)`.
+    template <class CompletionToken>
+    auto async_cancel_all_cm_algo_open_orders(const CancelAllCmAlgoOpenOrdersParams& params,
+                                              CompletionToken&& token) const {
+        return common::async_send<CancelAllCmAlgoOpenOrdersResponse>(
+            client_, cancel_all_cm_algo_open_orders_request(params),
+            std::forward<CompletionToken>(token));
+    }
+
     /// Cancel All CM Open Conditional Orders (TRADE)
     ///
     /// DELETE /papi/v1/cm/conditional/allOpenOrders.
@@ -1687,6 +1995,75 @@ public:
         return common::async_send<CancelAllUmOpenOrdersResponse>(
             client_, cancel_all_um_open_orders_request(params),
             std::forward<CompletionToken>(token));
+    }
+
+    /// Cancel CM Algo Order (TRADE)
+    ///
+    /// DELETE /papi/v1/cm/algo/order.
+    ///
+    /// Cancel an active CM algo order
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// Notes:
+    /// - Either `algoId` or `clientAlgoId` must be sent.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#cancel-cm-algo-order
+    [[nodiscard]] common::RestApiResponse<CancelCmAlgoOrderResponse>
+    cancel_cm_algo_order(const CancelCmAlgoOrderParams& params = {}) const;
+
+    /// Asynchronous `cancel_cm_algo_order()`. Completes with
+    /// `void(std::exception_ptr, common::RestApiResponse<CancelCmAlgoOrderResponse>)`.
+    template <class CompletionToken>
+    auto async_cancel_cm_algo_order(const CancelCmAlgoOrderParams& params,
+                                    CompletionToken&& token) const {
+        return common::async_send<CancelCmAlgoOrderResponse>(
+            client_, cancel_cm_algo_order_request(params), std::forward<CompletionToken>(token));
+    }
+
+    /// New CM Algo Order (TRADE)
+    ///
+    /// POST /papi/v1/cm/algo/order.
+    ///
+    /// Place new CM conditional order
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: TRADE
+    ///
+    /// Notes:
+    /// - Algo order with type `STOP`, parameter `timeInForce` can be sent (default `GTC`).
+    /// - Algo order with type `TAKE_PROFIT`, parameter `timeInForce` can be sent (default `GTC`).
+    /// - Condition orders will be triggered when price reaches the `triggerPrice`.
+    /// - `STOP`, `STOP_MARKET`: BUY: latest price >= `triggerPrice`; SELL: latest price <=
+    /// `triggerPrice`.
+    /// - `TAKE_PROFIT`, `TAKE_PROFIT_MARKET`: BUY: latest price <= `triggerPrice`; SELL: latest
+    /// price >= `triggerPrice`.
+    /// - `TRAILING_STOP_MARKET`: BUY: lowest price after order placed <= `activatePrice`, and
+    /// latest price >= lowest price * (1 + `callbackRate`); SELL: highest price after order placed
+    /// >= `activatePrice`, and latest price <= highest price * (1 - `callbackRate`).
+    /// - `STOP_MARKET`, `TAKE_PROFIT_MARKET` with `closePosition`=`true`: follow the same rules for
+    /// conditional orders; if triggered, close all current long position (if `SELL`) or current
+    /// short position (if `BUY`); cannot be used with `quantity` parameter; cannot be used with
+    /// `reduceOnly` parameter; in Hedge Mode, cannot be used with `BUY` orders in `LONG` position
+    /// side, and cannot be used with `SELL` orders in `SHORT` position side.
+    /// - `selfTradePreventionMode` is only effective when `timeInForce` set to `IOC` or `GTC`.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#new-cm-algo-order
+    [[nodiscard]] common::RestApiResponse<NewCmAlgoOrderResponse>
+    new_cm_algo_order(const NewCmAlgoOrderParams& params) const;
+
+    /// Asynchronous `new_cm_algo_order()`. Completes with
+    /// `void(std::exception_ptr, common::RestApiResponse<NewCmAlgoOrderResponse>)`.
+    template <class CompletionToken>
+    auto async_new_cm_algo_order(const NewCmAlgoOrderParams& params,
+                                 CompletionToken&& token) const {
+        return common::async_send<NewCmAlgoOrderResponse>(
+            client_, new_cm_algo_order_request(params), std::forward<CompletionToken>(token));
     }
 
     /// Cancel CM Conditional Order (TRADE)
@@ -2613,6 +2990,38 @@ public:
             client_, query_all_cm_orders_request(params), std::forward<CompletionToken>(token));
     }
 
+    /// Query All Current CM Open Algo Orders (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/openAlgoOrders.
+    ///
+    /// Get all CM open algo orders on a symbol. If the symbol is not sent, orders for all symbols
+    /// will be returned.
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - Weight: 1 for a single symbol; 40 when the symbol parameter is omitted.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-all-current-cm-open-algo-orders
+    [[nodiscard]] common::RestApiResponse<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>
+    query_all_current_cm_open_algo_orders(
+        const QueryAllCurrentCmOpenAlgoOrdersParams& params = {}) const;
+
+    /// Asynchronous `query_all_current_cm_open_algo_orders()`. Completes with
+    /// `void(std::exception_ptr,
+    /// common::RestApiResponse<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>)`.
+    template <class CompletionToken>
+    auto
+    async_query_all_current_cm_open_algo_orders(const QueryAllCurrentCmOpenAlgoOrdersParams& params,
+                                                CompletionToken&& token) const {
+        return common::async_send<std::vector<QueryAllCurrentCmOpenAlgoOrdersResponseInner>>(
+            client_, query_all_current_cm_open_algo_orders_request(params),
+            std::forward<CompletionToken>(token));
+    }
+
     /// Query All Current CM Open Conditional Orders (USER_DATA)
     ///
     /// GET /papi/v1/cm/conditional/openOrders.
@@ -2798,6 +3207,37 @@ public:
             client_, query_all_um_orders_request(params), std::forward<CompletionToken>(token));
     }
 
+    /// Query CM Algo Order History (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/allAlgoOrders.
+    ///
+    /// Get all algo orders: ACTIVE, CANCELED, TRIGGERED or FINISHED.
+    ///
+    /// Weight(IP): 5
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - If `algoId` is set, it will get orders >= that `algoId`. Otherwise most recent orders are
+    /// returned.
+    /// - The query time period must be less than 7 days (default as the recent 7 days).
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-cm-algo-order-history
+    [[nodiscard]] common::RestApiResponse<std::vector<QueryCmAlgoOrderHistoryResponseInner>>
+    query_cm_algo_order_history(const QueryCmAlgoOrderHistoryParams& params) const;
+
+    /// Asynchronous `query_cm_algo_order_history()`. Completes with
+    /// `void(std::exception_ptr,
+    /// common::RestApiResponse<std::vector<QueryCmAlgoOrderHistoryResponseInner>>)`.
+    template <class CompletionToken>
+    auto async_query_cm_algo_order_history(const QueryCmAlgoOrderHistoryParams& params,
+                                           CompletionToken&& token) const {
+        return common::async_send<std::vector<QueryCmAlgoOrderHistoryResponseInner>>(
+            client_, query_cm_algo_order_history_request(params),
+            std::forward<CompletionToken>(token));
+    }
+
     /// Query CM Conditional Order History (USER_DATA)
     ///
     /// GET /papi/v1/cm/conditional/orderHistory.
@@ -2859,6 +3299,36 @@ public:
                                              CompletionToken&& token) const {
         return common::async_send<std::vector<QueryCmModifyOrderHistoryResponseInner>>(
             client_, query_cm_modify_order_history_request(params),
+            std::forward<CompletionToken>(token));
+    }
+
+    /// Query Current CM Open Algo Order (USER_DATA)
+    ///
+    /// GET /papi/v1/cm/algo/algoOrder.
+    ///
+    /// Check a CM algo order's status. Orders will not be found if: status is CANCELED/EXPIRED with
+    /// no fills and created 3+ days ago; or created 90+ days ago.
+    ///
+    /// Weight(IP): 1
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - Either `algoId` or `clientAlgoId` must be sent. `algoId` is self-increment for each
+    /// specific `symbol`.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/advanced-trading-derivatives-trading-portfolio-margin/api/rest-api/trade#query-current-cm-open-algo-order
+    [[nodiscard]] common::RestApiResponse<QueryCurrentCmOpenAlgoOrderResponse>
+    query_current_cm_open_algo_order(const QueryCurrentCmOpenAlgoOrderParams& params = {}) const;
+
+    /// Asynchronous `query_current_cm_open_algo_order()`. Completes with
+    /// `void(std::exception_ptr, common::RestApiResponse<QueryCurrentCmOpenAlgoOrderResponse>)`.
+    template <class CompletionToken>
+    auto async_query_current_cm_open_algo_order(const QueryCurrentCmOpenAlgoOrderParams& params,
+                                                CompletionToken&& token) const {
+        return common::async_send<QueryCurrentCmOpenAlgoOrderResponse>(
+            client_, query_current_cm_open_algo_order_request(params),
             std::forward<CompletionToken>(token));
     }
 
@@ -3290,6 +3760,8 @@ public:
     }
 
 private:
+    [[nodiscard]] common::RestRequest
+    cancel_all_cm_algo_open_orders_request(const CancelAllCmAlgoOpenOrdersParams& params) const;
     [[nodiscard]] common::RestRequest cancel_all_cm_open_conditional_orders_request(
         const CancelAllCmOpenConditionalOrdersParams& params) const;
     [[nodiscard]] common::RestRequest
@@ -3298,6 +3770,10 @@ private:
     cancel_all_um_algo_open_orders_request(const CancelAllUmAlgoOpenOrdersParams& params) const;
     [[nodiscard]] common::RestRequest
     cancel_all_um_open_orders_request(const CancelAllUmOpenOrdersParams& params) const;
+    [[nodiscard]] common::RestRequest
+    cancel_cm_algo_order_request(const CancelCmAlgoOrderParams& params) const;
+    [[nodiscard]] common::RestRequest
+    new_cm_algo_order_request(const NewCmAlgoOrderParams& params) const;
     [[nodiscard]] common::RestRequest
     cancel_cm_conditional_order_request(const CancelCmConditionalOrderParams& params) const;
     [[nodiscard]] common::RestRequest
@@ -3356,6 +3832,8 @@ private:
     query_all_cm_conditional_orders_request(const QueryAllCmConditionalOrdersParams& params) const;
     [[nodiscard]] common::RestRequest
     query_all_cm_orders_request(const QueryAllCmOrdersParams& params) const;
+    [[nodiscard]] common::RestRequest query_all_current_cm_open_algo_orders_request(
+        const QueryAllCurrentCmOpenAlgoOrdersParams& params) const;
     [[nodiscard]] common::RestRequest query_all_current_cm_open_conditional_orders_request(
         const QueryAllCurrentCmOpenConditionalOrdersParams& params) const;
     [[nodiscard]] common::RestRequest
@@ -3368,10 +3846,14 @@ private:
     query_all_margin_account_orders_request(const QueryAllMarginAccountOrdersParams& params) const;
     [[nodiscard]] common::RestRequest
     query_all_um_orders_request(const QueryAllUmOrdersParams& params) const;
+    [[nodiscard]] common::RestRequest
+    query_cm_algo_order_history_request(const QueryCmAlgoOrderHistoryParams& params) const;
     [[nodiscard]] common::RestRequest query_cm_conditional_order_history_request(
         const QueryCmConditionalOrderHistoryParams& params) const;
     [[nodiscard]] common::RestRequest
     query_cm_modify_order_history_request(const QueryCmModifyOrderHistoryParams& params) const;
+    [[nodiscard]] common::RestRequest
+    query_current_cm_open_algo_order_request(const QueryCurrentCmOpenAlgoOrderParams& params) const;
     [[nodiscard]] common::RestRequest query_current_cm_open_conditional_order_request(
         const QueryCurrentCmOpenConditionalOrderParams& params) const;
     [[nodiscard]] common::RestRequest

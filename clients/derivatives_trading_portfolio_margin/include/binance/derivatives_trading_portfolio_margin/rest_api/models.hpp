@@ -13,10 +13,12 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/account_balance_response2.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/account_information_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/bnb_transfer_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_algo_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_open_conditional_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_cm_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_um_algo_open_orders_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_all_um_open_orders_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/cancel_margin_account_all_open_orders_on_a_symbol_response_inner.hpp>
@@ -81,6 +83,7 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/margin_max_borrow_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/modify_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/modify_um_order_response.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/new_margin_order_response.hpp>
@@ -93,10 +96,12 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/portfolio_margin_um_trading_quantitative_rules_indicators_response_indicators_btcusdt_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_cm_conditional_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_cm_orders_response_inner.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_cm_open_algo_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_cm_open_conditional_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_um_open_algo_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_current_um_open_orders_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_all_margin_account_orders_response_inner.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_algo_order_history_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_conditional_order_history_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_modify_order_history_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_modify_order_history_response_inner_amendment.hpp>
@@ -104,6 +109,7 @@
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_modify_order_history_response_inner_amendment_price.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_cm_position_information_response_inner.hpp>
+#include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_cm_open_algo_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_cm_open_conditional_order_response.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_margin_open_order_response_inner.hpp>
 #include <binance/derivatives_trading_portfolio_margin/rest_api/models/query_current_um_open_algo_order_response.hpp>
