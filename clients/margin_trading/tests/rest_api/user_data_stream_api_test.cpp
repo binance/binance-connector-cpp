@@ -131,22 +131,19 @@ TEST(RestApiUserDataStreamApi, KeepaliveUserDataStreamV2) {
     const std::string example = R"json()json";
     MockServer server(reply(example));
     const auto api = api_for(server);
-    const KeepaliveUserDataStreamV2Params params{.listen_key = "listenKey_example"};
-    const auto res = api.keepalive_user_data_stream_v2(params);
+    const auto res = api.keepalive_user_data_stream_v2();
     EXPECT_EQ(res.status(), 200);
 
     const auto rec = server.requests().at(0);
     EXPECT_EQ(rec.method, "PUT");
     EXPECT_EQ(rec.path(), "/sapi/v2/margin/listen-key");
-    EXPECT_NE((rec.query() + "&" + rec.body).find("listenKey="), std::string::npos);
     EXPECT_EQ((rec.query() + rec.body).find("signature="), std::string::npos);
 }
 
 TEST(RestApiUserDataStreamApi, KeepaliveUserDataStreamV2BadRequest) {
     MockServer server(reply(kBadRequest, 400));
     const auto api = api_for(server);
-    const KeepaliveUserDataStreamV2Params params{.listen_key = "listenKey_example"};
-    EXPECT_THROW((void)api.keepalive_user_data_stream_v2(params), common::BadRequestError);
+    EXPECT_THROW((void)api.keepalive_user_data_stream_v2(), common::BadRequestError);
 }
 
 TEST(RestApiUserDataStreamApi, StartUserDataStreamV2) {

@@ -47,7 +47,7 @@ constexpr const char* kBadRequest = R"({"code":-1102,"msg":"Mandatory parameter 
 
 TEST(RestApiTokenizedApi, BstocksCorporateActionRecords) {
     const std::string example =
-        R"json({"items":[{"id":123456,"userId":100001,"assetCode":"EQ_AAPL","eventType":"FORWARD_SPLIT","amount":"10.50000000","dbModifyTime":1795593600000}],"nextTime":1795593600000,"nextId":123456})json";
+        R"json({"items":[{"id":123456,"userId":100001,"assetCode":"AAPLB","eventType":"FORWARD_SPLIT","amount":"10.50000000","dbModifyTime":1795593600000}],"nextTime":1795593600000,"nextId":123456})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const BstocksCorporateActionRecordsParams params{.limit = 20};
@@ -66,7 +66,7 @@ TEST(RestApiTokenizedApi, BstocksCorporateActionRecords) {
 
 TEST(RestApiTokenizedApi, BstocksCorporateActionRecordsWithOptionalParams) {
     const std::string example =
-        R"json({"items":[{"id":123456,"userId":100001,"assetCode":"EQ_AAPL","eventType":"FORWARD_SPLIT","amount":"10.50000000","dbModifyTime":1795593600000}],"nextTime":1795593600000,"nextId":123456})json";
+        R"json({"items":[{"id":123456,"userId":100001,"assetCode":"AAPLB","eventType":"FORWARD_SPLIT","amount":"10.50000000","dbModifyTime":1795593600000}],"nextTime":1795593600000,"nextId":123456})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const BstocksCorporateActionRecordsParams params{

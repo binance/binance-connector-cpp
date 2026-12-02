@@ -183,7 +183,7 @@ public:
 
     // TokenizedApi
 
-    /// Bstocks Corporate Action Records (USER_DATA)
+    /// bStocks Corporate Action Records (USER_DATA)
     ///
     /// GET /sapi/v1/bstocks/corp-action/history.
     ///

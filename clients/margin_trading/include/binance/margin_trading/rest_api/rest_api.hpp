@@ -2146,15 +2146,14 @@ public:
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2
     [[nodiscard]] common::RestApiResponse<boost::json::value>
-    keepalive_user_data_stream_v2(const KeepaliveUserDataStreamV2Params& params) const {
-        return user_data_stream_api_.keepalive_user_data_stream_v2(params);
+    keepalive_user_data_stream_v2() const {
+        return user_data_stream_api_.keepalive_user_data_stream_v2();
     }
     /// Asynchronous `keepalive_user_data_stream_v2()`.
     template <class CompletionToken>
-    auto async_keepalive_user_data_stream_v2(const KeepaliveUserDataStreamV2Params& params,
-                                             CompletionToken&& token) const {
+    auto async_keepalive_user_data_stream_v2(CompletionToken&& token) const {
         return user_data_stream_api_.async_keepalive_user_data_stream_v2(
-            params, std::forward<CompletionToken>(token));
+            std::forward<CompletionToken>(token));
     }
 
     /// Start User Data Stream V2 (USER_STREAM)

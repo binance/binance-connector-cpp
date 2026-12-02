@@ -3,6 +3,7 @@ binance_add_product(stocks
         src/rest_api/account_api.cpp
         src/rest_api/market_data_api.cpp
         src/rest_api/models/bstocks_corporate_action_records_response.cpp
+        src/rest_api/models/bstocks_corporate_action_records_response_items_inner.cpp
         src/rest_api/models/cancel_all_equity_orders_response.cpp
         src/rest_api/models/cancel_equity_order_response.cpp
         src/rest_api/models/corporate_action_records_response.cpp

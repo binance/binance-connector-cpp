@@ -16,13 +16,13 @@
 #include <boost/json/value.hpp>
 
 #include <binance/stocks/export.hpp>
-#include <binance/stocks/rest_api/models/corporate_action_records_response_items_inner.hpp>
+#include <binance/stocks/rest_api/models/bstocks_corporate_action_records_response_items_inner.hpp>
 
 namespace binance::stocks::rest_api {
 
 struct BstocksCorporateActionRecordsResponse {
     /// Corporate action asset change records on this page.
-    std::optional<std::vector<CorporateActionRecordsResponseItemsInner>> items;
+    std::optional<std::vector<BstocksCorporateActionRecordsResponseItemsInner>> items;
     /// Pass this value as `lastTime` on the next request. Not returned on the last page.
     std::optional<std::int64_t> next_time;
     /// Pass this value as `lastId` on the next request. Not returned on the last page.

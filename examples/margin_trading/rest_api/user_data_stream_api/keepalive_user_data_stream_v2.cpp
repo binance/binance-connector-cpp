@@ -26,8 +26,7 @@ int main() {
 
     try {
         const auto client = margin_trading::MarginTradingRestApi::production(std::move(cfg));
-        const KeepaliveUserDataStreamV2Params params{.listen_key = "listenKey_example"};
-        const auto response = client.keepalive_user_data_stream_v2(params);
+        const auto response = client.keepalive_user_data_stream_v2();
         common::Logger::info("keepalive_user_data_stream_v2() rate limits: " +
                              common::to_json(response.rate_limits()));
         common::Logger::info("keepalive_user_data_stream_v2() response: " +

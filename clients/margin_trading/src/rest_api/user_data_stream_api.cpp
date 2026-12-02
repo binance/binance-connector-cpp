@@ -74,21 +74,18 @@ common::RestApiResponse<boost::json::value> UserDataStreamApi::close_user_data_s
     return common::send<boost::json::value>(*client_, close_user_data_stream_v2_request());
 }
 
-common::RestRequest UserDataStreamApi::keepalive_user_data_stream_v2_request(
-    const KeepaliveUserDataStreamV2Params& params) const {
+common::RestRequest UserDataStreamApi::keepalive_user_data_stream_v2_request() const {
     common::RestRequest req;
     req.method = common::HttpMethod::Put;
     req.endpoint = "/sapi/v2/margin/listen-key";
-    common::detail::json::set_param(req.query, "listenKey", params.listen_key);
     req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
     req.is_signed = false;
     return req;
 }
 
-common::RestApiResponse<boost::json::value> UserDataStreamApi::keepalive_user_data_stream_v2(
-    const KeepaliveUserDataStreamV2Params& params) const {
-    return common::send<boost::json::value>(*client_,
-                                            keepalive_user_data_stream_v2_request(params));
+common::RestApiResponse<boost::json::value>
+UserDataStreamApi::keepalive_user_data_stream_v2() const {
+    return common::send<boost::json::value>(*client_, keepalive_user_data_stream_v2_request());
 }
 
 common::RestRequest UserDataStreamApi::start_user_data_stream_v2_request() const {

@@ -9,6 +9,7 @@
 #pragma once
 
 #include <binance/stocks/rest_api/models/bstocks_corporate_action_records_response.hpp>
+#include <binance/stocks/rest_api/models/bstocks_corporate_action_records_response_items_inner.hpp>
 #include <binance/stocks/rest_api/models/cancel_all_equity_orders_response.hpp>
 #include <binance/stocks/rest_api/models/cancel_equity_order_response.hpp>
 #include <binance/stocks/rest_api/models/corporate_action_records_response.hpp>

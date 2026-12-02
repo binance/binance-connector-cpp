@@ -27,10 +27,6 @@ struct KeepaliveUserDataStreamParams {
     common::Required<std::string> listen_key;
 };
 
-struct KeepaliveUserDataStreamV2Params {
-    common::Required<std::string> listen_key;
-};
-
 class BINANCE_MARGIN_TRADING_EXPORT UserDataStreamApi {
 public:
     explicit UserDataStreamApi(std::shared_ptr<common::RestClient> client);
@@ -152,17 +148,14 @@ public:
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/user-data-stream#keepalive-user-data-stream-v2
-    [[nodiscard]] common::RestApiResponse<boost::json::value>
-    keepalive_user_data_stream_v2(const KeepaliveUserDataStreamV2Params& params) const;
+    [[nodiscard]] common::RestApiResponse<boost::json::value> keepalive_user_data_stream_v2() const;
 
     /// Asynchronous `keepalive_user_data_stream_v2()`. Completes with
     /// `void(std::exception_ptr, common::RestApiResponse<boost::json::value>)`.
     template <class CompletionToken>
-    auto async_keepalive_user_data_stream_v2(const KeepaliveUserDataStreamV2Params& params,
-                                             CompletionToken&& token) const {
-        return common::async_send<boost::json::value>(client_,
-                                                      keepalive_user_data_stream_v2_request(params),
-                                                      std::forward<CompletionToken>(token));
+    auto async_keepalive_user_data_stream_v2(CompletionToken&& token) const {
+        return common::async_send<boost::json::value>(
+            client_, keepalive_user_data_stream_v2_request(), std::forward<CompletionToken>(token));
     }
 
     /// Start User Data Stream V2 (USER_STREAM)
@@ -194,8 +187,7 @@ private:
     keepalive_user_data_stream_request(const KeepaliveUserDataStreamParams& params) const;
     [[nodiscard]] common::RestRequest start_user_data_stream_request() const;
     [[nodiscard]] common::RestRequest close_user_data_stream_v2_request() const;
-    [[nodiscard]] common::RestRequest
-    keepalive_user_data_stream_v2_request(const KeepaliveUserDataStreamV2Params& params) const;
+    [[nodiscard]] common::RestRequest keepalive_user_data_stream_v2_request() const;
     [[nodiscard]] common::RestRequest start_user_data_stream_v2_request() const;
 
     std::shared_ptr<common::RestClient> client_;

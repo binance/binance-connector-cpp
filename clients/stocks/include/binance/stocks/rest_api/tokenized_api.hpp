@@ -164,7 +164,7 @@ class BINANCE_STOCKS_EXPORT TokenizedApi {
 public:
     explicit TokenizedApi(std::shared_ptr<common::RestClient> client);
 
-    /// Bstocks Corporate Action Records (USER_DATA)
+    /// bStocks Corporate Action Records (USER_DATA)
     ///
     /// GET /sapi/v1/bstocks/corp-action/history.
     ///

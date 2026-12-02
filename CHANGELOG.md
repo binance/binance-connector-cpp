@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.0 - 2026-12-02
+
+**Margin Trading**
+
+### Changed (1)
+
+#### REST API
+
+- Deleted parameter `listenKey`
+  - affected methods:
+    - `keepalive_user_data_stream_v2()` (`PUT /sapi/v2/margin/listen-key`)
+
 ## 2.1.0 - 2026-11-30
 
 **Derivatives Trading Portfolio Margin**
