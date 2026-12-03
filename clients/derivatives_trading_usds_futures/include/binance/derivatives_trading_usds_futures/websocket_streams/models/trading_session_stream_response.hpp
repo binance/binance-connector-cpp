@@ -20,8 +20,8 @@
 namespace binance::derivatives_trading_usds_futures::websocket_streams {
 
 struct TradingSessionStreamResponse {
-    /// Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate
-    /// or FXUpdate
+    /// Event type, can also be CommodityUpdate, KR_EquityUpdate, HK_EquityUpdate, CN_EquityUpdate,
+    /// TW_EquityUpdate or FXUpdate
     std::optional<std::string> e;
     /// Event time
     std::optional<std::int64_t> e_uppercase;

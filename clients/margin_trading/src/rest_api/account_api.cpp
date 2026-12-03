@@ -121,6 +121,110 @@ void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
     jv = to_string(value);
 }
 
+std::string_view to_string(QueryCrossIsolatedMarginCapitalFlowV2TypeEnum value) noexcept {
+    switch (value) {
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Transfer:
+        return "TRANSFER";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Borrow:
+        return "BORROW";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Repay:
+        return "REPAY";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyIncome:
+        return "BUY_INCOME";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyExpense:
+        return "BUY_EXPENSE";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellIncome:
+        return "SELL_INCOME";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellExpense:
+        return "SELL_EXPENSE";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::TradingCommission:
+        return "TRADING_COMMISSION";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyLiquidation:
+        return "BUY_LIQUIDATION";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellLiquidation:
+        return "SELL_LIQUIDATION";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::RepayLiquidation:
+        return "REPAY_LIQUIDATION";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::OtherLiquidation:
+        return "OTHER_LIQUIDATION";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::LiquidationFee:
+        return "LIQUIDATION_FEE";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SmallBalanceConvert:
+        return "SMALL_BALANCE_CONVERT";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::CommissionReturn:
+        return "COMMISSION_RETURN";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SmallConvert:
+        return "SMALL_CONVERT";
+    case QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Unknown:
+        break;
+    }
+    return "";
+}
+
+QueryCrossIsolatedMarginCapitalFlowV2TypeEnum
+tag_invoke(boost::json::value_to_tag<QueryCrossIsolatedMarginCapitalFlowV2TypeEnum> /*tag*/,
+           const boost::json::value& jv) {
+    const std::string_view s = jv.as_string();
+    if (s == "TRANSFER") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Transfer;
+    }
+    if (s == "BORROW") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Borrow;
+    }
+    if (s == "REPAY") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Repay;
+    }
+    if (s == "BUY_INCOME") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyIncome;
+    }
+    if (s == "BUY_EXPENSE") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyExpense;
+    }
+    if (s == "SELL_INCOME") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellIncome;
+    }
+    if (s == "SELL_EXPENSE") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellExpense;
+    }
+    if (s == "TRADING_COMMISSION") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::TradingCommission;
+    }
+    if (s == "BUY_LIQUIDATION") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::BuyLiquidation;
+    }
+    if (s == "SELL_LIQUIDATION") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SellLiquidation;
+    }
+    if (s == "REPAY_LIQUIDATION") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::RepayLiquidation;
+    }
+    if (s == "OTHER_LIQUIDATION") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::OtherLiquidation;
+    }
+    if (s == "LIQUIDATION_FEE") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::LiquidationFee;
+    }
+    if (s == "SMALL_BALANCE_CONVERT") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SmallBalanceConvert;
+    }
+    if (s == "COMMISSION_RETURN") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::CommissionReturn;
+    }
+    if (s == "SMALL_CONVERT") {
+        return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::SmallConvert;
+    }
+    return QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Unknown;
+}
+
+void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
+                QueryCrossIsolatedMarginCapitalFlowV2TypeEnum value) {
+    if (value == QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Unknown) {
+        throw std::invalid_argument(
+            "QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Unknown cannot be sent");
+    }
+    jv = to_string(value);
+}
+
 AccountApi::AccountApi(std::shared_ptr<common::RestClient> client) : client_(std::move(client)) {}
 
 common::RestRequest AccountApi::adjust_cross_margin_max_leverage_request(
@@ -253,6 +357,31 @@ AccountApi::query_cross_isolated_margin_capital_flow(
     const QueryCrossIsolatedMarginCapitalFlowParams& params) const {
     return common::send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
         *client_, query_cross_isolated_margin_capital_flow_request(params));
+}
+
+common::RestRequest AccountApi::query_cross_isolated_margin_capital_flow_v2_request(
+    const QueryCrossIsolatedMarginCapitalFlowV2Params& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Get;
+    req.endpoint = "/sapi/v2/margin/capital-flow";
+    common::detail::json::set_param(req.query, "asset", params.asset);
+    common::detail::json::set_param(req.query, "symbol", params.symbol);
+    common::detail::json::set_param(req.query, "type", params.type);
+    common::detail::json::set_param(req.query, "startTime", params.start_time);
+    common::detail::json::set_param(req.query, "endTime", params.end_time);
+    common::detail::json::set_param(req.query, "fromId", params.from_id);
+    common::detail::json::set_param(req.query, "limit", params.limit);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>
+AccountApi::query_cross_isolated_margin_capital_flow_v2(
+    const QueryCrossIsolatedMarginCapitalFlowV2Params& params) const {
+    return common::send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
+        *client_, query_cross_isolated_margin_capital_flow_v2_request(params));
 }
 
 common::RestRequest AccountApi::query_cross_margin_account_details_request(

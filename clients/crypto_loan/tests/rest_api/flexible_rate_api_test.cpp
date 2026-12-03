@@ -498,7 +498,7 @@ TEST(RestApiFlexibleRateApi, GetFlexibleLoanInterestRateHistoryBadRequest) {
 
 TEST(RestApiFlexibleRateApi, GetFlexibleLoanLiquidationHistory) {
     const std::string example =
-        R"json({"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1})json";
+        R"json({"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationFeeCoin":"USDT","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const GetFlexibleLoanLiquidationHistoryParams params{};
@@ -516,7 +516,7 @@ TEST(RestApiFlexibleRateApi, GetFlexibleLoanLiquidationHistory) {
 
 TEST(RestApiFlexibleRateApi, GetFlexibleLoanLiquidationHistoryWithOptionalParams) {
     const std::string example =
-        R"json({"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1})json";
+        R"json({"rows":[{"loanCoin":"BUSD","liquidationDebt":"10000","collateralCoin":"BNB","liquidationCollateralAmount":"123","returnCollateralAmount":"0.2","liquidationFee":"1.2","liquidationFeeCoin":"USDT","liquidationStartingPrice":"49.27565492","liquidationStartingTime":1575018510000,"status":"Liquidated"}],"total":1})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const GetFlexibleLoanLiquidationHistoryParams params{

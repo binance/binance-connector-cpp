@@ -28,6 +28,7 @@ struct TradingScheduleResponseMarketSchedules {
     std::optional<TradingScheduleResponseMarketSchedulesKREQUITY> kr_equity;
     std::optional<TradingScheduleResponseMarketSchedulesHKEQUITY> hk_equity;
     std::optional<TradingScheduleResponseMarketSchedulesHKEQUITY> cn_equity;
+    std::optional<TradingScheduleResponseMarketSchedulesHKEQUITY> tw_equity;
     std::optional<TradingScheduleResponseMarketSchedulesFX> fx_uppercase;
 
     bool operator==(const TradingScheduleResponseMarketSchedules& /*other*/) const = default;

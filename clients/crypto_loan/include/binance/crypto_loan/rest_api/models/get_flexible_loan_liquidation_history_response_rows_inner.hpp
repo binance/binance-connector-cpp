@@ -26,6 +26,9 @@ struct GetFlexibleLoanLiquidationHistoryResponseRowsInner {
     std::optional<std::string> liquidation_collateral_amount;
     std::optional<std::string> return_collateral_amount;
     std::optional<std::string> liquidation_fee;
+    /// Coin in which the liquidation fee is charged. USDT for liquidations from 2026-12-10 onward;
+    /// the collateral coin for earlier records.
+    std::optional<std::string> liquidation_fee_coin;
     std::optional<std::string> liquidation_starting_price;
     std::optional<std::int64_t> liquidation_starting_time;
     /// Liquidating

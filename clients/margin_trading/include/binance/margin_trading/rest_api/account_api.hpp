@@ -66,6 +66,36 @@ BINANCE_MARGIN_TRADING_EXPORT void tag_invoke(boost::json::value_from_tag /*tag*
                                               boost::json::value& jv,
                                               QueryCrossIsolatedMarginCapitalFlowTypeEnum value);
 
+enum class QueryCrossIsolatedMarginCapitalFlowV2TypeEnum {
+    Transfer,
+    Borrow,
+    Repay,
+    BuyIncome,
+    BuyExpense,
+    SellIncome,
+    SellExpense,
+    TradingCommission,
+    BuyLiquidation,
+    SellLiquidation,
+    RepayLiquidation,
+    OtherLiquidation,
+    LiquidationFee,
+    SmallBalanceConvert,
+    CommissionReturn,
+    SmallConvert,
+    /// A value this SDK version does not know, which a newer value decodes to. It cannot be sent.
+    Unknown,
+};
+
+[[nodiscard]] BINANCE_MARGIN_TRADING_EXPORT std::string_view
+to_string(QueryCrossIsolatedMarginCapitalFlowV2TypeEnum value) noexcept;
+BINANCE_MARGIN_TRADING_EXPORT QueryCrossIsolatedMarginCapitalFlowV2TypeEnum
+tag_invoke(boost::json::value_to_tag<QueryCrossIsolatedMarginCapitalFlowV2TypeEnum> /*tag*/,
+           const boost::json::value& jv);
+BINANCE_MARGIN_TRADING_EXPORT void tag_invoke(boost::json::value_from_tag /*tag*/,
+                                              boost::json::value& jv,
+                                              QueryCrossIsolatedMarginCapitalFlowV2TypeEnum value);
+
 struct AdjustCrossMarginMaxLeverageParams {
     /// Can only adjust 3 , 5 or 10，Example: maxLeverage = 5 or 3 for Cross Margin Classic;
     /// maxLeverage=10 for Cross Margin Pro 10x leverage or 20x if compliance allows.
@@ -100,6 +130,18 @@ struct QueryCrossIsolatedMarginCapitalFlowParams {
     /// Mandatory for Isolated data
     std::optional<std::string> symbol = std::nullopt;
     std::optional<QueryCrossIsolatedMarginCapitalFlowTypeEnum> type = std::nullopt;
+    std::optional<std::int64_t> start_time = std::nullopt;
+    std::optional<std::int64_t> end_time = std::nullopt;
+    std::optional<std::int64_t> from_id = std::nullopt;
+    std::optional<std::int64_t> limit = std::nullopt;
+    std::optional<std::int64_t> recv_window = std::nullopt;
+};
+
+struct QueryCrossIsolatedMarginCapitalFlowV2Params {
+    std::optional<std::string> asset = std::nullopt;
+    /// Mandatory for Isolated data
+    std::optional<std::string> symbol = std::nullopt;
+    std::optional<QueryCrossIsolatedMarginCapitalFlowV2TypeEnum> type = std::nullopt;
     std::optional<std::int64_t> start_time = std::nullopt;
     std::optional<std::int64_t> end_time = std::nullopt;
     std::optional<std::int64_t> from_id = std::nullopt;
@@ -300,7 +342,8 @@ public:
     ///
     /// GET /sapi/v1/margin/capital-flow.
     ///
-    /// Query Cross Isolated Margin Capital Flow
+    /// Query Cross Isolated Margin Capital Flow. This endpoint will be deprecated at a later date
+    /// (date TBD). Please migrate to `GET /sapi/v2/margin/capital-flow`.
     ///
     /// Weight(IP): 100
     ///
@@ -344,6 +387,62 @@ public:
         const QueryCrossIsolatedMarginCapitalFlowParams& params, CompletionToken&& token) const {
         return common::async_send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
             client_, query_cross_isolated_margin_capital_flow_request(params),
+            std::forward<CompletionToken>(token));
+    }
+
+    /// Query Cross Isolated Margin Capital Flow V2 (USER_DATA)
+    ///
+    /// GET /sapi/v2/margin/capital-flow.
+    ///
+    /// Query Cross Isolated Margin Capital Flow. The request parameters and the response fields are
+    /// the same as `GET /sapi/v1/margin/capital-flow`, and the response is sorted by `timestamp` in
+    /// descending order. `v1` will be deprecated at a later date (date TBD); please migrate to
+    /// `v2`.
+    ///
+    /// Weight(IP): 100
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - Only supports querying the data of the last 90 days
+    ///
+    /// - The time between startTime and endTime cannot be longer than 7 days.
+    ///
+    /// - If both startTime and endTime are omitted, the most recent 7 days are
+    /// queried (endTime defaults to the current time, and startTime to the
+    /// current time minus 7 days).
+    ///
+    /// - If startTime is provided without endTime, endTime defaults to
+    /// startTime plus 7 days.
+    ///
+    /// - If endTime is provided without startTime, startTime defaults to
+    /// endTime minus 7 days.
+    ///
+    /// - If fromId is set, the data with id > fromId within the queried time
+    /// range will be returned. Otherwise the latest data within that range will
+    /// be returned. fromId does not extend the time range; to retrieve older
+    /// records, move startTime and endTime backwards in windows of up to 7
+    /// days.
+    ///
+    /// - To query isolated data, Symbol needs to be entered.
+    ///
+    /// - The response is sorted by `timestamp` in descending order.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2
+    [[nodiscard]] common::RestApiResponse<
+        std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>
+    query_cross_isolated_margin_capital_flow_v2(
+        const QueryCrossIsolatedMarginCapitalFlowV2Params& params = {}) const;
+
+    /// Asynchronous `query_cross_isolated_margin_capital_flow_v2()`. Completes with
+    /// `void(std::exception_ptr,
+    /// common::RestApiResponse<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>)`.
+    template <class CompletionToken>
+    auto async_query_cross_isolated_margin_capital_flow_v2(
+        const QueryCrossIsolatedMarginCapitalFlowV2Params& params, CompletionToken&& token) const {
+        return common::async_send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
+            client_, query_cross_isolated_margin_capital_flow_v2_request(params),
             std::forward<CompletionToken>(token));
     }
 
@@ -470,6 +569,8 @@ private:
     get_summary_of_margin_account_request(const GetSummaryOfMarginAccountParams& params) const;
     [[nodiscard]] common::RestRequest query_cross_isolated_margin_capital_flow_request(
         const QueryCrossIsolatedMarginCapitalFlowParams& params) const;
+    [[nodiscard]] common::RestRequest query_cross_isolated_margin_capital_flow_v2_request(
+        const QueryCrossIsolatedMarginCapitalFlowV2Params& params) const;
     [[nodiscard]] common::RestRequest query_cross_margin_account_details_request(
         const QueryCrossMarginAccountDetailsParams& params) const;
     [[nodiscard]] common::RestRequest

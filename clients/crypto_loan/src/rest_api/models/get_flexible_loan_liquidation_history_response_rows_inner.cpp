@@ -24,6 +24,7 @@ tag_invoke(boost::json::value_to_tag<GetFlexibleLoanLiquidationHistoryResponseRo
                                out.liquidation_collateral_amount);
     common::detail::json::read(obj, "returnCollateralAmount", out.return_collateral_amount);
     common::detail::json::read(obj, "liquidationFee", out.liquidation_fee);
+    common::detail::json::read(obj, "liquidationFeeCoin", out.liquidation_fee_coin);
     common::detail::json::read(obj, "liquidationStartingPrice", out.liquidation_starting_price);
     common::detail::json::read(obj, "liquidationStartingTime", out.liquidation_starting_time);
     common::detail::json::read(obj, "status", out.status);
@@ -40,6 +41,7 @@ void tag_invoke(boost::json::value_from_tag /*tag*/, boost::json::value& jv,
                                 v.liquidation_collateral_amount);
     common::detail::json::write(obj, "returnCollateralAmount", v.return_collateral_amount);
     common::detail::json::write(obj, "liquidationFee", v.liquidation_fee);
+    common::detail::json::write(obj, "liquidationFeeCoin", v.liquidation_fee_coin);
     common::detail::json::write(obj, "liquidationStartingPrice", v.liquidation_starting_price);
     common::detail::json::write(obj, "liquidationStartingTime", v.liquidation_starting_time);
     common::detail::json::write(obj, "status", v.status);

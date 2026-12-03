@@ -363,6 +363,67 @@ TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowBadRequest) {
                  common::BadRequestError);
 }
 
+TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2) {
+    const std::string example =
+        R"json([{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCrossIsolatedMarginCapitalFlowV2Params params{};
+    const auto res = api.query_cross_isolated_margin_capital_flow_v2(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path(), "/sapi/v2/margin/capital-flow");
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2WithOptionalParams) {
+    const std::string example =
+        R"json([{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}])json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const QueryCrossIsolatedMarginCapitalFlowV2Params params{
+        .asset = "USDT",
+        .symbol = "BTCUSDT",
+        .type = QueryCrossIsolatedMarginCapitalFlowV2TypeEnum::Transfer,
+        .start_time = 1623319461670,
+        .end_time = 1641782889000,
+        .from_id = 1,
+        .limit = 500,
+        .recv_window = 5000,
+    };
+    const auto res = api.query_cross_isolated_margin_capital_flow_v2(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "GET");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("asset="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("symbol="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("type="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("startTime="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("endTime="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("fromId="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("limit="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2BadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const QueryCrossIsolatedMarginCapitalFlowV2Params params{};
+    EXPECT_THROW((void)api.query_cross_isolated_margin_capital_flow_v2(params),
+                 common::BadRequestError);
+}
+
 TEST(RestApiAccountApi, QueryCrossMarginAccountDetails) {
     const std::string example =
         R"json({"created":true,"borrowEnabled":true,"marginLevel":"11.64405625","collateralMarginLevel":"3.2","totalAssetOfBtc":"6.82728457","totalLiabilityOfBtc":"0.58633215","totalNetAssetOfBtc":"6.24095242","TotalCollateralValueInUSDT":"5.82728457","tradeEnabled":true,"transferInEnabled":true,"transferOutEnabled":true,"accountType":"MARGIN_1","userAssets":[{"asset":"BTC","borrowed":"0.00000000","free":"0.00499500","interest":"0.00000000","locked":"0.00000000","netAsset":"0.00499500"}]})json";
