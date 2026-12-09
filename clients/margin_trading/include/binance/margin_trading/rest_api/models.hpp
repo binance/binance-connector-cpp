@@ -58,6 +58,8 @@
 #include <binance/margin_trading/rest_api/models/query_borrow_repay_records_in_margin_account_response.hpp>
 #include <binance/margin_trading/rest_api/models/query_borrow_repay_records_in_margin_account_response_rows_inner.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_isolated_margin_capital_flow_response_inner.hpp>
+#include <binance/margin_trading/rest_api/models/query_cross_isolated_margin_capital_flow_v2_response.hpp>
+#include <binance/margin_trading/rest_api/models/query_cross_isolated_margin_capital_flow_v2_response_rows_inner.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_margin_account_details_response.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_margin_account_details_response_user_assets_inner.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_margin_fee_data_response_inner.hpp>

@@ -365,7 +365,7 @@ TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowBadRequest) {
 
 TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2) {
     const std::string example =
-        R"json([{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}])json";
+        R"json({"rows":[{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}],"nextFromId":198349527891})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const QueryCrossIsolatedMarginCapitalFlowV2Params params{};
@@ -383,7 +383,7 @@ TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2) {
 
 TEST(RestApiAccountApi, QueryCrossIsolatedMarginCapitalFlowV2WithOptionalParams) {
     const std::string example =
-        R"json([{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}])json";
+        R"json({"rows":[{"id":123456,"tranId":123123,"timestamp":1691116657000,"asset":"USDT","symbol":"BTCUSDT","type":"BORROW","amount":"101","note":"INSTITUTIONAL_LOAN_TRANSFER"}],"nextFromId":198349527891})json";
     MockServer server(reply(example));
     const auto api = api_for(server);
     const QueryCrossIsolatedMarginCapitalFlowV2Params params{

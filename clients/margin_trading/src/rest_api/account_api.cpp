@@ -377,10 +377,10 @@ common::RestRequest AccountApi::query_cross_isolated_margin_capital_flow_v2_requ
     return req;
 }
 
-common::RestApiResponse<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>
+common::RestApiResponse<QueryCrossIsolatedMarginCapitalFlowV2Response>
 AccountApi::query_cross_isolated_margin_capital_flow_v2(
     const QueryCrossIsolatedMarginCapitalFlowV2Params& params) const {
-    return common::send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
+    return common::send<QueryCrossIsolatedMarginCapitalFlowV2Response>(
         *client_, query_cross_isolated_margin_capital_flow_v2_request(params));
 }
 

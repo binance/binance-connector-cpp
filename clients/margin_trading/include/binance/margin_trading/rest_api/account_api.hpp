@@ -28,6 +28,7 @@
 #include <binance/margin_trading/rest_api/models/get_bnb_burn_status_response.hpp>
 #include <binance/margin_trading/rest_api/models/get_summary_of_margin_account_response.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_isolated_margin_capital_flow_response_inner.hpp>
+#include <binance/margin_trading/rest_api/models/query_cross_isolated_margin_capital_flow_v2_response.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_margin_account_details_response.hpp>
 #include <binance/margin_trading/rest_api/models/query_cross_margin_fee_data_response_inner.hpp>
 #include <binance/margin_trading/rest_api/models/query_enabled_isolated_margin_account_limit_response.hpp>
@@ -394,10 +395,8 @@ public:
     ///
     /// GET /sapi/v2/margin/capital-flow.
     ///
-    /// Query Cross Isolated Margin Capital Flow. The request parameters and the response fields are
-    /// the same as `GET /sapi/v1/margin/capital-flow`, and the response is sorted by `timestamp` in
-    /// descending order. `v1` will be deprecated at a later date (date TBD); please migrate to
-    /// `v2`.
+    /// Query Cross Isolated Margin Capital Flow. The response is sorted by `id` in descending
+    /// order. `v1` will be deprecated at a later date (date TBD); please migrate to `v2`.
     ///
     /// Weight(IP): 100
     ///
@@ -418,30 +417,29 @@ public:
     /// - If endTime is provided without startTime, startTime defaults to
     /// endTime minus 7 days.
     ///
-    /// - If fromId is set, the data with id > fromId within the queried time
-    /// range will be returned. Otherwise the latest data within that range will
-    /// be returned. fromId does not extend the time range; to retrieve older
-    /// records, move startTime and endTime backwards in windows of up to 7
-    /// days.
+    /// - If fromId is set, the data with id < fromId within the queried time
+    /// range will be returned, sorted by id in descending order. Otherwise the
+    /// latest data within that range will be returned. fromId does not extend
+    /// the time range; to retrieve older records, move startTime and endTime
+    /// backwards in windows of up to 7 days.
     ///
     /// - To query isolated data, Symbol needs to be entered.
     ///
-    /// - The response is sorted by `timestamp` in descending order.
+    /// - The response is sorted by `id` in descending order.
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-margin-trading/api/rest-api/account#query-cross-isolated-margin-capital-flow-v2
-    [[nodiscard]] common::RestApiResponse<
-        std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>
+    [[nodiscard]] common::RestApiResponse<QueryCrossIsolatedMarginCapitalFlowV2Response>
     query_cross_isolated_margin_capital_flow_v2(
         const QueryCrossIsolatedMarginCapitalFlowV2Params& params = {}) const;
 
     /// Asynchronous `query_cross_isolated_margin_capital_flow_v2()`. Completes with
     /// `void(std::exception_ptr,
-    /// common::RestApiResponse<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>)`.
+    /// common::RestApiResponse<QueryCrossIsolatedMarginCapitalFlowV2Response>)`.
     template <class CompletionToken>
     auto async_query_cross_isolated_margin_capital_flow_v2(
         const QueryCrossIsolatedMarginCapitalFlowV2Params& params, CompletionToken&& token) const {
-        return common::async_send<std::vector<QueryCrossIsolatedMarginCapitalFlowResponseInner>>(
+        return common::async_send<QueryCrossIsolatedMarginCapitalFlowV2Response>(
             client_, query_cross_isolated_margin_capital_flow_v2_request(params),
             std::forward<CompletionToken>(token));
     }

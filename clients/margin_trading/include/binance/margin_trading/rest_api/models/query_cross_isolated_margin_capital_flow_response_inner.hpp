@@ -34,7 +34,7 @@ struct QueryCrossIsolatedMarginCapitalFlowResponseInner {
     std::optional<std::string> type;
     /// amount.
     std::optional<std::string> amount;
-    /// note.
+    /// Note. Only returned when applicable; absent otherwise.
     std::optional<std::string> note;
 
     bool
