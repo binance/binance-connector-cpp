@@ -51,7 +51,7 @@ struct MarginAccountNewOrderResponse {
     /// self Trade Prevention Mode.
     std::optional<std::string> self_trade_prevention_mode;
     /// margin Buy Borrow Amount.
-    std::optional<std::int64_t> margin_buy_borrow_amount;
+    std::optional<std::string> margin_buy_borrow_amount;
     /// margin Buy Borrow Asset.
     std::optional<std::string> margin_buy_borrow_asset;
     /// fills list.

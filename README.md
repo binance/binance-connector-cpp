@@ -77,7 +77,7 @@ Each connector is a CMake component and target. Build or install only the ones y
 
 The repository contains a vcpkg port in [`ports/binance-connector-cpp`](./ports/binance-connector-cpp).
 Use it as an overlay port: it builds the checkout it is in, so check out the release you want first
-(`git checkout v4.0.0`). Every connector is a feature named like the product, with hyphens instead
+(`git checkout v5.0.0`). Every connector is a feature named like the product, with hyphens instead
 of underscores (vcpkg does not allow them): `copy-trading` builds the `copy_trading` component. Name
 the connectors you need (there is no default one: without features, only `binance::common` is built), or
 `all` for every connector:
@@ -176,7 +176,7 @@ include(FetchContent)
 set(BINANCE_PRODUCTS "spot" CACHE STRING "" FORCE)
 FetchContent_Declare(binance-connector-cpp
     GIT_REPOSITORY https://github.com/binance/binance-connector-cpp.git
-    GIT_TAG v4.0.0)
+    GIT_TAG v5.0.0)
 FetchContent_MakeAvailable(binance-connector-cpp)
 target_link_libraries(app PRIVATE binance::spot)
 ```
