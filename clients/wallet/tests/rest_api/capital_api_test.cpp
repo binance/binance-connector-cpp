@@ -91,6 +91,53 @@ TEST(RestApiCapitalApi, AllCoinsInformationBadRequest) {
     EXPECT_THROW((void)api.all_coins_information(params), common::BadRequestError);
 }
 
+TEST(RestApiCapitalApi, CancelWithdraw) {
+    const std::string example = R"json({"success":true})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelWithdrawParams params{.id = "b6ae22b3aa844210a7041aee7589627c"};
+    const auto res = api.cancel_withdraw(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "POST");
+    EXPECT_EQ(rec.path(), "/sapi/v1/capital/withdraw/cancel");
+    EXPECT_NE((rec.query() + "&" + rec.body).find("id="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiCapitalApi, CancelWithdrawWithOptionalParams) {
+    const std::string example = R"json({"success":true})json";
+    MockServer server(reply(example));
+    const auto api = api_for(server);
+    const CancelWithdrawParams params{
+        .id = "b6ae22b3aa844210a7041aee7589627c",
+        .recv_window = 5000,
+    };
+    const auto res = api.cancel_withdraw(params);
+    EXPECT_EQ(res.status(), 200);
+
+    EXPECT_NO_THROW((void)res.data());
+
+    const auto rec = server.requests().at(0);
+    EXPECT_EQ(rec.method, "POST");
+    EXPECT_EQ(rec.path().find('{'), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("id="), std::string::npos);
+    EXPECT_NE((rec.query() + "&" + rec.body).find("recvWindow="), std::string::npos);
+    EXPECT_EQ(rec.header("x-mbx-apikey"), "key");
+    EXPECT_NE((rec.query() + rec.body).find("signature="), std::string::npos);
+}
+
+TEST(RestApiCapitalApi, CancelWithdrawBadRequest) {
+    MockServer server(reply(kBadRequest, 400));
+    const auto api = api_for(server);
+    const CancelWithdrawParams params{.id = "b6ae22b3aa844210a7041aee7589627c"};
+    EXPECT_THROW((void)api.cancel_withdraw(params), common::BadRequestError);
+}
+
 TEST(RestApiCapitalApi, DepositAddress) {
     const std::string example =
         R"json({"address":"1HPn8Rx2y6nNSfagQBKy27GB99Vbzg89wv","coin":"BTC","tag":"","url":"https://btc.com/1HPn8Rx2y6nNSfagQBKy27GB99Vbzg89wv"})json";

@@ -423,8 +423,8 @@ public:
     ///
     /// GET /sapi/v1/localentity/country/list.
     ///
-    /// Query the active country list for travel rule questionnaires. Currently supports AU and BR
-    /// entities.
+    /// Query the active country list for travel rule questionnaires. Currently supports AU, BR and
+    /// KZ entities.
     ///
     /// Weight(IP): 1
     ///
@@ -648,6 +648,10 @@ public:
     /// within 0-90 days.
     /// - If both `startTime` and `endTime`are sent, time between `startTime`and `endTime`must be
     /// less than 90 days.
+    /// - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting
+    /// for hot wallet funds. It
+    ///   moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+    ///   `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-history-v1
@@ -689,6 +693,10 @@ public:
     /// - WithdrawOrderId only support 1.
     /// - If responsible does not include withdrawalStatus, please input trId or txId retrieve the
     /// data.
+    /// - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting
+    /// for hot wallet funds. It
+    ///   moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+    ///   `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-history-v2

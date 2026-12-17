@@ -16,6 +16,7 @@ binance_add_product(wallet
         src/rest_api/models/asset_dividend_record_response.cpp
         src/rest_api/models/asset_dividend_record_response_rows_inner.cpp
         src/rest_api/models/broker_withdraw_response.cpp
+        src/rest_api/models/cancel_withdraw_response.cpp
         src/rest_api/models/check_questionnaire_requirements_response.cpp
         src/rest_api/models/daily_account_snapshot_response.cpp
         src/rest_api/models/daily_account_snapshot_response_snapshot_vos_inner.cpp

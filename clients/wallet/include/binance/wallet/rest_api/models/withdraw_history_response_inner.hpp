@@ -27,6 +27,8 @@ struct WithdrawHistoryResponseInner {
     /// transaction fee
     std::optional<std::string> transaction_fee;
     std::optional<std::string> coin;
+    /// 0: Email Sent, 1: Cancelled, 2: Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed,
+    /// 7: Pending Top-Up
     std::optional<std::int64_t> status;
     std::optional<std::string> address;
     /// withdrawal transaction id

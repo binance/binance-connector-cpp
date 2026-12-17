@@ -21,6 +21,7 @@
 #include <binance/wallet/rest_api/models/asset_dividend_record_response.hpp>
 #include <binance/wallet/rest_api/models/asset_dividend_record_response_rows_inner.hpp>
 #include <binance/wallet/rest_api/models/broker_withdraw_response.hpp>
+#include <binance/wallet/rest_api/models/cancel_withdraw_response.hpp>
 #include <binance/wallet/rest_api/models/check_questionnaire_requirements_response.hpp>
 #include <binance/wallet/rest_api/models/daily_account_snapshot_response.hpp>
 #include <binance/wallet/rest_api/models/daily_account_snapshot_response_snapshot_vos_inner.hpp>

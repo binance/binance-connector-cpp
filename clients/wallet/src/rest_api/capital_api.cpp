@@ -88,6 +88,22 @@ CapitalApi::all_coins_information(const AllCoinsInformationParams& params) const
         *client_, all_coins_information_request(params));
 }
 
+common::RestRequest CapitalApi::cancel_withdraw_request(const CancelWithdrawParams& params) const {
+    common::RestRequest req;
+    req.method = common::HttpMethod::Post;
+    req.endpoint = "/sapi/v1/capital/withdraw/cancel";
+    common::detail::json::set_param(req.query, "id", params.id);
+    common::detail::json::set_param(req.query, "recvWindow", params.recv_window);
+    req.time_unit = kHasTimeUnit ? client_->configuration().time_unit : std::nullopt;
+    req.is_signed = true;
+    return req;
+}
+
+common::RestApiResponse<CancelWithdrawResponse>
+CapitalApi::cancel_withdraw(const CancelWithdrawParams& params) const {
+    return common::send<CancelWithdrawResponse>(*client_, cancel_withdraw_request(params));
+}
+
 common::RestRequest CapitalApi::deposit_address_request(const DepositAddressParams& params) const {
     common::RestRequest req;
     req.method = common::HttpMethod::Get;

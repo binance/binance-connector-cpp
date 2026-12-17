@@ -29,7 +29,8 @@ struct WithdrawHistoryV1ResponseInner {
     /// only available for sAPI requests
     std::optional<std::string> transaction_fee;
     std::optional<std::string> coin;
-    /// Capital withdrawal status, only available for sAPI requests
+    /// Capital withdrawal status, only available for sAPI requests. 0: Email Sent, 1: Cancelled, 2:
+    /// Awaiting Approval, 3: Rejected, 4: Processing, 6: Completed, 7: Pending Top-Up
     std::optional<std::int64_t> withdrawal_status;
     /// Travel rule status.
     std::optional<std::int64_t> travel_rule_status;

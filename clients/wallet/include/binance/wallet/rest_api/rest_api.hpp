@@ -785,6 +785,55 @@ public:
                                                         std::forward<CompletionToken>(token));
     }
 
+    /// Cancel Withdraw (USER_DATA)
+    ///
+    /// POST /sapi/v1/capital/withdraw/cancel.
+    ///
+    /// Cancel a withdrawal in status `7` (Pending Top-Up) (USER_DATA)
+    ///
+    /// Weight(UID): 900
+    ///
+    /// Security Type: USER_DATA
+    ///
+    /// Notes:
+    /// - The API key must have withdrawals enabled (`enableWithdrawals`).
+    /// - Only a withdrawal in status `7` (Pending Top-Up) can be cancelled. After cancellation its
+    /// status becomes `1`
+    ///   (Cancelled) and the funds are unfrozen. A withdrawal in any other status returns `-4107`.
+    /// - `id` is the withdrawal id: the `id` returned by `POST /sapi/v1/capital/withdraw/apply`, or
+    /// the `id` field in
+    ///   `GET /sapi/v1/capital/withdraw/history`.
+    /// - For travel rule withdrawals (`POST /sapi/v1/localentity/withdraw/apply` and
+    ///   `POST /sapi/v1/localentity/broker/withdraw/apply`), use the `id` field in `GET
+    ///   /sapi/v1/localentity/withdraw/history` or `GET /sapi/v2/localentity/withdraw/history`.
+    ///   `trId` is not accepted.
+    /// - Sub-accounts cannot use this endpoint (`-4006`).
+    ///
+    /// Response Notes:
+    /// Error codes:
+    ///
+    /// - `-1102` Mandatory parameter 'id' was not sent, was empty/null, or malformed.
+    /// - `-31002` Illegal parameter.
+    /// - `4` Service load is too heavy. Please try again later. (HTTP 503)
+    /// - `-4006` Support main account only.
+    /// - `-4029` The withdrawal record does not exist.
+    /// - `-9000` FILTER_UNKNOWN_FAILURE
+    /// - `-4107` The current withdrawal status does not allow cancellation.
+    /// - `-4031` Cancellation failed.
+    /// - `-1000` An unknown error occurred while processing the request.
+    ///
+    /// See
+    /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#cancel-withdraw
+    [[nodiscard]] common::RestApiResponse<CancelWithdrawResponse>
+    cancel_withdraw(const CancelWithdrawParams& params) const {
+        return capital_api_.cancel_withdraw(params);
+    }
+    /// Asynchronous `cancel_withdraw()`.
+    template <class CompletionToken>
+    auto async_cancel_withdraw(const CancelWithdrawParams& params, CompletionToken&& token) const {
+        return capital_api_.async_cancel_withdraw(params, std::forward<CompletionToken>(token));
+    }
+
     /// Deposit Address(supporting network) (USER_DATA)
     ///
     /// GET /sapi/v1/capital/deposit/address.
@@ -992,6 +1041,11 @@ public:
     /// - If `withdrawOrderId` is sent, `startTime` and `endTime` are not sent, will return last 7
     /// days records by default.
     /// - Maximum support `idList` number is 45.
+    /// - Status `7` (Pending Top-Up): the withdrawal has passed review and is waiting for hot
+    /// wallet funds. It will move to
+    ///   `4` (Processing) automatically once funds are ready. Funds stay frozen in the meantime. A
+    ///   withdrawal in status `7` can be cancelled via `POST /sapi/v1/capital/withdraw/cancel`
+    ///   (status becomes `1`). It may also be rejected (status becomes `3`).
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/capital#withdraw-history
@@ -1249,8 +1303,8 @@ public:
     ///
     /// GET /sapi/v1/localentity/country/list.
     ///
-    /// Query the active country list for travel rule questionnaires. Currently supports AU and BR
-    /// entities.
+    /// Query the active country list for travel rule questionnaires. Currently supports AU, BR and
+    /// KZ entities.
     ///
     /// Weight(IP): 1
     ///
@@ -1468,6 +1522,10 @@ public:
     /// within 0-90 days.
     /// - If both `startTime` and `endTime`are sent, time between `startTime`and `endTime`must be
     /// less than 90 days.
+    /// - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting
+    /// for hot wallet funds. It
+    ///   moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+    ///   `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-history-v1
@@ -1508,6 +1566,10 @@ public:
     /// - WithdrawOrderId only support 1.
     /// - If responsible does not include withdrawalStatus, please input trId or txId retrieve the
     /// data.
+    /// - `withdrawalStatus` `7` (Pending Top-Up): the withdrawal has passed review and is waiting
+    /// for hot wallet funds. It
+    ///   moves to `4` (Processing) automatically once funds are ready. To cancel it, call
+    ///   `POST /sapi/v1/capital/withdraw/cancel` with the `id` from this response (not `trId`).
     ///
     /// See
     /// https://developers.binance.com/en/docs/catalog/core-trading-wallet/api/rest-api/travel-rule#withdraw-history-v2
